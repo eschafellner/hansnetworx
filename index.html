@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#2b2420">
+  <meta name="description" content="Ein kleines, handgemachtes Browser-Abenteuer: drei Levels, ein Obmann und sehr viele Beschwerden. Komplett offline spielbar.">
+  <title>Hans-networX – Der Obmann hat Dienst</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232b2420' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f8ab2d' d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Hans-networX, ein Jump-and-Run-Spiel">
+    <canvas id="game" width="480" height="270" tabindex="0" aria-label="Spiel. Enter startet. Unter Steuerung werden alle Tasten erklärt."></canvas>
+    <div id="audio-settings" hidden>
+      <label>Musik <input id="music-volume" aria-label="Lautstärke Musik" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+      <label>Effekte <input id="effects-volume" aria-label="Lautstärke Effekte" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+    </div>
+    <nav id="touch-controls" aria-label="Touch-Steuerung" hidden>
+      <div class="touch-movement"><button data-action="left" aria-label="Links">◀</button><button data-action="right" aria-label="Rechts">▶</button><div class="touch-vertical"><button data-action="up" aria-label="Nach oben schlagen">↑</button><button data-action="down" aria-label="Ducken">↓</button></div></div>
+      <div class="touch-actions"><button data-action="jump">Springen</button><button data-action="attack">Peitsche</button></div>
+    </nav>
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+    <noscript>Zum Spielen bitte JavaScript aktivieren. Danach funktioniert alles ohne Internet.</noscript>
+  </main>
+  <script src="js/palette.js"></script>
+  <script src="assets/manifest.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/entities/hans.js"></script>
+  <script src="js/entities/enemies.js"></script>
+  <script src="js/entities/boss.js"></script>
+  <script src="js/entities/cashier.js"></script>
+  <script src="js/entities/carts.js"></script>
+  <script src="js/entities/items.js"></script>
+  <script src="js/entities/bubbles.js"></script>
+  <script src="js/levels/level1.js"></script>
+  <script src="js/levels/level2.js"></script>
+  <script src="js/levels/level3.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

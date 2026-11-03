@@ -1,0 +1,187 @@
+/* Optional developer check: needs Puppeteer and Chromium, never used by the game.
+ * PUPPETEER_MODULE and CHROMIUM_PATH may point to an existing local installation. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const bundled='/opt/Antigravity-x64/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/third_party/index.js';
+const moduleName=process.env.PUPPETEER_MODULE||(fs.existsSync(bundled)?pathToFileURL(bundled).href:'puppeteer');
+const imported=await import(moduleName),puppeteer=imported.puppeteer||imported.default;
+const localChrome='/home/edgar/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome';
+const executablePath=process.env.CHROMIUM_PATH||(fs.existsSync(localChrome)?localChrome:undefined);
+const browser=await puppeteer.launch({headless:true,executablePath,args:['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server']});
+const errors=[],checks=[];
+const check=(condition,label)=>{assert.ok(condition,label);checks.push(label);};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+try {
+  const page=await browser.newPage();
+  page.on('console',msg=>{if(['error','warn'].includes(msg.type()))errors.push(msg.type()+': '+msg.text());});
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('requestfailed',r=>errors.push('request: '+r.url()+' '+r.failure()?.errorText));
+  await page.setViewport({width:1280,height:800,deviceScaleFactor:1});
+  await page.setOfflineMode(true);
+  await page.goto(pathToFileURL(path.join(root,'index.html')).href,{waitUntil:'load'});
+  await page.waitForFunction(()=>window.HN?.Game?.state==='title');
+  await wait(250);
+  fs.mkdirSync(path.join(root,'tests/screenshots'),{recursive:true});
+  const key=async name=>{await page.keyboard.press(name);await wait(60);};
+  const shot=async name=>{await wait(170);await page.screenshot({path:path.join(root,'tests/screenshots',name+'.png')});};
+  await shot('titel');
+  check(await page.evaluate(()=>document.querySelector('#game').width===480&&document.querySelector('#game').height===270),'480×270 internal canvas, offline file:// start');
+  check(await page.evaluate(()=>document.querySelector('#game').getBoundingClientRect().width===960),'integer 2× scaling with letterboxing');
+  await key('ArrowDown');await key('ArrowUp');
+  check(await page.evaluate(()=>HN.Game.state==='title'&&HN.Game.selected===0),'menu up navigation does not accidentally confirm');
+  const controlsButton=await page.$eval('#game',e=>{const r=e.getBoundingClientRect();return{x:r.x+240*r.width/480,y:r.y+193*r.height/270};});
+  await page.mouse.click(controlsButton.x,controlsButton.y);
+  check(await page.evaluate(()=>HN.Game.state==='controls'),'mouse opens controls');
+  await key('Escape');
+  await key('Enter');await page.waitForFunction(()=>HN.Game.state==='playing');
+  const x0=await page.evaluate(()=>HN.Game.hans.x);
+  await page.keyboard.down('ArrowRight');await wait(500);await page.keyboard.up('ArrowRight');
+  check(await page.evaluate(x=>HN.Game.hans.x>x+35,x0),'real keyboard movement');
+  await page.keyboard.down('Space');await wait(130);await page.keyboard.up('Space');
+  await page.keyboard.down('Space');await wait(100);await page.keyboard.up('Space');
+  check(await page.evaluate(()=>HN.Game.hans.jumps===2),'real keyboard double jump');
+  await wait(800);
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=570;g.hans.y=216;g.hans.invulnerable=0;g.bubbles.delay=0;g.toastTime=0;});await wait(500);await shot('level-1');
+  await key('p');await page.waitForFunction(()=>HN.Game.state==='pause');
+  check(await page.evaluate(()=>HN.Game.pauseTitle==='Auch der Obmann braucht mal Pause'),'first-pause Easter egg');
+  await shot('pause');
+  const px=await page.evaluate(()=>HN.Game.hans.x);await wait(200);
+  check(await page.evaluate(x=>HN.Game.hans.x===x,px),'pause freezes simulation');
+  await page.$eval('#music-volume',e=>{e.value='.15';e.dispatchEvent(new Event('input',{bubbles:true}));});
+  check(await page.evaluate(()=>HN.Audio.getVolumes().music===.15),'independent pause music volume');
+  await page.$eval('#effects-volume',e=>{e.value='.45';e.dispatchEvent(new Event('input',{bubbles:true}));});
+  check(await page.evaluate(()=>HN.Audio.getVolumes().effects===.45&&HN.Audio.getVolumes().music===.15),'effects volume leaves music volume unchanged');
+  await page.focus('#music-volume');
+  await key('p');await key('p');
+  check(await page.evaluate(()=>HN.Game.pauseTitle==='Pause'),'later pause normal title');
+  await key('p');await key('m');
+  check(await page.evaluate(()=>HN.Audio.isMuted()),'mute shortcut');
+  await key('m');
+  // Put an actual foe in cable range and use the real keyboard attack.
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=220;g.hans.y=216;g.hans.vx=0;g.hans.vy=0;g.hans.facing=1;g.hans.invulnerable=3;g.testScore=g.score;g.testEnemy=new HN.Enemy({x:245,y:216,kind:'walker',left:245,right:245},0);g.testEnemy.facing=-1;g.enemies=[g.testEnemy];});
+  await key('x');await wait(100);
+  check(await page.evaluate(()=>HN.Game.testEnemy.cry&&HN.Game.score===HN.Game.testScore),'cable hit: crying enemy, zero points');
+  // Reproduce an airborne hit using the real update/collision path.
+  const flight=await page.evaluate(()=>{
+    const g=HN.Game,h=g.hans;h.x=220;h.y=170;h.vx=0;h.vy=0;h.attackTime=.2;h.attackFacing=1;h.attackId++;
+    const e=new HN.Enemy({x:245,y:169,kind:'jumper',vy:-110},1);g.enemies=[e];e.update(1/60,g);
+    const hit=e.cry,vy=e.vy;
+    for(let i=0;i<75;i++)e.update(1/60,g);
+    return{hit,vy,landed:e.grounded&&e.y===216,harmless:h.hearts===5};
+  });
+  check(flight.hit&&flight.vy<0&&flight.landed&&flight.harmless,'a jumper hit while rising follows gravity and lands harmlessly');
+  await page.evaluate(()=>{const h=HN.Game.hans;h.x=220;h.y=216;h.vx=0;h.vy=0;h.attackTime=0;});
+  await page.keyboard.down('ArrowDown');await wait(50);
+  check(await page.evaluate(()=>HN.Game.hans.crouch),'keyboard crouch');await page.keyboard.up('ArrowDown');
+  await wait(300);await page.keyboard.down('ArrowUp');await page.keyboard.down('x');await wait(40);
+  check(await page.evaluate(()=>HN.Game.hans.upAttack&&HN.Game.hans.attackTime>0),'upward cable swing in the air');await page.keyboard.up('x');await page.keyboard.up('ArrowUp');
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=4000;g.hans.y=216;g.hans.vx=0;g.hans.vy=0;});await wait(80);
+  check(await page.evaluate(()=>HN.Game.checkpointId==='hall-patch-1'),'patchfield checkpoint activates on contact');
+  await page.evaluate(()=>{HN.Game.hans.hearts=1;HN.Game.hans.invulnerable=0;HN.Game.hans.hurt(HN.Game);});
+  check(await page.evaluate(()=>HN.Game.state==='gameOver'),'five-heart damage and Game Over');
+  await key('Enter');
+  check(await page.evaluate(()=>HN.Game.state==='playing'&&HN.Game.hans.hearts===5&&Math.abs(HN.Game.hans.x-4000)<5),'unlimited retry at the last checkpoint');
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=g.level.goal.x;g.hans.y=216;g.hans.invulnerable=3;});await wait(400);
+  check(await page.evaluate(()=>HN.Game.state==='levelEnd'),'hall exit completes first level');
+  await key('Enter');await page.waitForFunction(()=>HN.Game.levelIndex===1&&HN.Game.state==='playing');
+  await page.keyboard.down('ArrowRight');await page.keyboard.down('Space');await wait(180);await page.keyboard.up('Space');await page.keyboard.up('ArrowRight');
+  check(await page.evaluate(()=>HN.Game.hans.x>58&&HN.Game.hans.y<210),'level 2 keyboard run and jump');
+  await key('p');
+  check(await page.evaluate(()=>HN.Game.pauseTitle==='Auch der Obmann braucht mal Pause'),'pause Easter egg resets in second level');await key('p');
+  await page.evaluate(()=>{HN.Game.hans.x=6030;HN.Game.hans.invulnerable=20;HN.Game.toastTime=0;});await shot('level-2');
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=11400;g.hans.y=216;g.hans.invulnerable=20;});await wait(80);await shot('oberfan');
+  check(await page.evaluate(()=>HN.Game.boss.active&&HN.Game.boss.hp===8),'eight-hit Oberfan encounter');
+  await page.evaluate(()=>{const g=HN.Game;for(let i=0;i<8;i++){g.boss.invulnerable=0;g.boss.hit(g);}g.hans.x=g.level.goal.x;});await wait(400);
+  check(await page.evaluate(()=>HN.Game.state==='levelEnd'&&HN.Game.boss.cry),'Oberfan opens cabin and leads to a level summary');
+  await shot('level-2-abschluss');
+  await key('Enter');await page.waitForFunction(()=>HN.Game.levelIndex===2&&HN.Game.state==='playing');
+  check(await page.evaluate(()=>HN.Game.level.name==='Lindorfy Gastro Großmarkt'&&HN.Game.boss instanceof HN.Cashier),'third level starts from the second level summary');
+  await page.keyboard.down('ArrowRight');await page.keyboard.down('Space');await wait(180);await page.keyboard.up('Space');await page.keyboard.up('ArrowRight');
+  check(await page.evaluate(()=>HN.Game.hans.x>58&&HN.Game.hans.y<210),'level 3 keyboard run and jump');
+  await wait(650);await page.evaluate(()=>{HN.Game.toastTime=0;});await shot('level-3');
+  await key('p');check(await page.evaluate(()=>HN.Game.pauseTitle==='Auch der Obmann braucht mal Pause'),'first-pause Easter egg also applies to level 3');
+  await key('p');await key('p');check(await page.evaluate(()=>HN.Game.pauseTitle==='Pause'),'second pause in level 3 uses the normal title');await key('p');
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=g.level.cartSpawns[0].triggerX;g.hans.y=216;g.hans.vx=0;g.hans.vy=0;g.toastTime=0;});
+  await page.waitForFunction(()=>HN.Game.carts.warnings.length>0);
+  check(await page.evaluate(()=>HN.Game.carts.carts.length===0&&HN.Game.carts.warnings[0].remaining>.8),'a cart is visibly announced before it exists');
+  await shot('wagen-warnung');await page.waitForFunction(()=>HN.Game.carts.carts.length>0);
+  await page.waitForFunction(()=>HN.Game.carts.carts.some(c=>c.x<HN.Game.camera+470));await shot('einkaufswagen');
+  await page.evaluate(()=>{const g=HN.Game,c=g.carts.carts[0];c.x=g.hans.x+22;c.y=224;c.vy=0;g.hans.invulnerable=3;g.hans.facing=1;g.cartUnderTest=c;});
+  await key('x');await wait(80);
+  check(await page.evaluate(()=>HN.Game.carts.carts.includes(HN.Game.cartUnderTest)&&!HN.Game.cartUnderTest.gone),'the whip cannot destroy a shopping cart');
+  await page.evaluate(()=>{const g=HN.Game,c=g.cartUnderTest;c.x=g.hans.x;c.y=224;c.vy=0;g.hans.hearts=5;g.hans.invulnerable=0;});await wait(80);
+  check(await page.evaluate(()=>HN.Game.hans.hearts===4&&HN.Game.hans.invulnerable>1),'cart contact costs exactly one heart and grants immunity');
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=6060;g.hans.y=216;g.hans.vx=0;g.hans.vy=0;g.hans.invulnerable=20;g.toastTime=0;g.carts=new HN.CartSpawner(g.level,6060);});await shot('speisekarte');
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=11470;g.hans.y=216;g.hans.vx=0;g.hans.vy=0;g.hans.invulnerable=20;g.toastTime=0;g.bubbles.delay=0;});await wait(120);
+  check(await page.evaluate(()=>HN.Game.boss.active&&HN.Game.boss.hp===10),'ten-hit cashier encounter activates');
+  await page.evaluate(()=>{const g=HN.Game;g.hans.x=g.boss.x-190;g.hans.vx=0;g.bubbles.current=null;g.bubbles.delay=0;});await wait(160);
+  check(await page.evaluate(()=>HN.Game.bubbles.current===HN.Game.boss&&HN.Game.bubbles.duration>2.2),'cashier complaint remains visible while approaching from 190px');
+  await page.evaluate(()=>{HN.Game.hans.x=11430;HN.Game.hans.invulnerable=0;});
+  await page.evaluate(()=>{HN.Game.boss.timer=.35;HN.Game.toastTime=0;});await shot('kassier');
+  check(await page.evaluate(()=>HN.Game.bubbles.current===HN.Game.boss&&HN.Game.bubbles.current.complaint==='Zu teuer!'),'cashier speech bubble uses Zu teuer!');
+  await page.evaluate(()=>{const g=HN.Game;for(let i=0;i<5;i++){g.boss.invulnerable=0;g.boss.hit(g);}g.boss.folders=[];g.boss.throwFolders(g);});
+  check(await page.evaluate(()=>HN.Game.boss.phase===2&&HN.Game.boss.folders.length===2),'cashier phase 2 throws two invoice folders');
+  await shot('kassier-phase-2');
+  await page.evaluate(()=>{const g=HN.Game;for(let i=0;i<5;i++){g.boss.invulnerable=0;g.boss.hit(g);}g.hans.x=11725;g.hans.invulnerable=0;g.toastTime=0;});await wait(150);await shot('rechnungsabschluss');
+  check(await page.evaluate(()=>HN.Game.boss.cry&&HN.Game.boss.folders.length===0&&HN.Game.state==='playing'),'cashier defeat clears danger and leaves a receipt before the exit');
+  await page.evaluate(()=>{HN.Game.hans.x=HN.Game.level.goal.x;});await wait(400);
+  check(await page.evaluate(()=>HN.Game.state==='end'&&HN.Game.levelIndex===2),'the final victory screen follows only level 3');
+  await shot('ende');
+  await page.evaluate(()=>{HN.Game.score=7777;HN.Game.saveHighscore();});await page.reload({waitUntil:'load'});
+  check(await page.evaluate(()=>HN.Game.highscore>=7777),'localStorage highscore survives reload');
+  // Mobile landscape: actual simultaneous pointer contacts routed by CDP.
+  await page.setViewport({width:896,height:414,isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  const client=await page.createCDPSession();
+  for(let levelIndex=0;levelIndex<3;levelIndex++){
+    await page.evaluate(i=>{HN.Input.clear();HN.Game.startLevel(i);},levelIndex);
+    const rect=await page.$eval('[data-action="right"]',e=>{document.querySelector('#touch-controls').hidden=false;const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});
+    const jump=await page.$eval('[data-action="jump"]',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});
+    const mobileX=await page.evaluate(()=>HN.Game.hans.x);
+    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...rect,id:1},{...jump,id:2}]});await wait(180);
+    check(await page.evaluate(x=>HN.Game.hans.x>x+8&&HN.Game.hans.y<210,mobileX),'level '+(levelIndex+1)+' mobile multitouch: run and jump together');
+    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(50);
+    check(await page.evaluate(()=>!HN.Input.held('right')&&!HN.Input.held('jump')),'level '+(levelIndex+1)+' touch releases do not stick');
+  }
+  await shot('mobil-quer');
+  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});await wait(100);
+  check(await page.evaluate(()=>{const r=document.querySelector('#game').getBoundingClientRect();return r.width<=innerWidth&&r.x>=0&&r.y>=0;}),'portrait fits full canvas');
+  await shot('mobil-hoch');
+  const art=await page.evaluate(()=>{
+    const g=HN.Game;g.transition=0;g.hans.invulnerable=0;g.hans.hearts=3;g.hans.attackTime=.1;g.render();
+    const allowed=new Set(Object.values(HN.P).map(c=>parseInt(c.slice(1),16))),data=document.querySelector('#game').getContext('2d').getImageData(0,0,480,270).data,extra=new Set();
+    for(let i=0;i<data.length;i+=4){const c=(data[i]<<16)|(data[i+1]<<8)|data[i+2];if(!allowed.has(c))extra.add('#'+c.toString(16).padStart(6,'0'));}return [...extra];
+  });
+  check(art.length===0,'gameplay pixels use only the central palette: '+art.join(','));
+  const animation=await page.evaluate(()=>{
+    const c=document.createElement('canvas');c.width=960;c.height=480;const ctx=c.getContext('2d');ctx.scale(2,2);ctx.imageSmoothingEnabled=false;
+    ctx.fillStyle=HN.P.cream;ctx.fillRect(0,0,480,240);
+    const labels=['Ausholen','Beschleunigen','Ausschlagen','Ausklang'],phases=[.12,.34,.51,.85];
+    for(let row=0;row<2;row++){
+      HN.Sprites.text(ctx,row?'Nach oben':'Nach vorn',8,8+row*120,{color:HN.P.wood});
+      for(let col=0;col<4;col++){
+        const x=col*120;
+        HN.Sprites.text(ctx,labels[col],x+60,24+row*120,{color:HN.P.ink,align:'center'});
+        ctx.fillStyle=HN.P.concreteLight;ctx.fillRect(x+9,105+row*120,102,2);
+        const h=new HN.Hans(x+39,80+row*120);h.attackTime=HN.Hans.ATTACK_DURATION*(1-phases[col]);h.attackFacing=1;h.upAttack=!!row;h.draw(ctx,0);
+      }
+    }
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  fs.writeFileSync(path.join(root,'tests/screenshots/kabelschwung.png'),Buffer.from(animation,'base64'));
+  await client.send('Emulation.setCPUThrottlingRate',{rate:4});
+  const frameMs=await page.evaluate(()=>{const start=performance.now();for(let i=0;i<180;i++){HN.Game.update(1/60);HN.Input.endStep();HN.Game.render();}return(performance.now()-start)/180;});
+  await client.send('Emulation.setCPUThrottlingRate',{rate:1});
+  check(frameMs<16.67,'simulation + render under 16.67 ms with 4× CPU throttle ('+frameMs.toFixed(2)+' ms average)');
+  // A storage-denied browser must still start and save without throwing.
+  const denied=await browser.newPage();denied.on('pageerror',e=>errors.push(e.message));
+  await denied.evaluateOnNewDocument(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Gesperrt','SecurityError');}}));
+  await denied.setOfflineMode(true);await denied.goto(pathToFileURL(path.join(root,'index.html')).href,{waitUntil:'load'});
+  check(await denied.evaluate(()=>{HN.Game.start();HN.Game.score=9999;HN.Game.saveHighscore();return HN.Game.highscore===9999;}),'game remains playable when localStorage is denied');
+  await denied.close();
+  check(errors.length===0,'zero browser errors, warnings or failed requests: '+errors.join('; '));
+  const report={date:new Date().toISOString(),checks,frameMsWith4xThrottle:frameMs,errors};fs.writeFileSync(path.join(root,'tests/browser-results.json'),JSON.stringify(report,null,2)+'\n');
+  console.log(checks.map(c=>'OK '+c).join('\n'));
+} finally {await browser.close();}
