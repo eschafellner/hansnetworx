@@ -309,3 +309,4 @@ Es wurde in Chromium getestet, nicht auf echten iOS-/Android-Geräten.
 Als nächste Ausbaustufe bieten sich eigene Sprite-Sheets, ein kurzer Testabend
 zum Abstimmen der Schwierigkeit und statisches Hosting des unveränderten Ordners an.
 # hansnetworx
+# hansnetworx
