@@ -8,7 +8,7 @@
     update(dt,g) {
       if(this.gone)return;
       this.vx=-this.speed;H.Physics.move(this,dt,g.platforms);
-      if(this.x+this.w<g.camera-40||this.y>300||this.x+this.w<this.endX-100){this.gone=true;return;}
+      if(this.x+this.w<(g.logicCamera??g.camera)-40||this.y>300||this.x+this.w<this.endX-100){this.gone=true;return;}
       if(H.Physics.overlap(this,g.hans)&&g.hans.invulnerable<=0){g.hans.hurt(g);H.Audio.sfx('cartImpact');}
     }
     draw(ctx,g) {H.Sprites.draw(ctx,'cart',Math.round(this.x),Math.round(this.y),{frame:Math.floor(g.time*12)%4,facing:-1});}
@@ -37,8 +37,8 @@
         if(warning.remaining>0)continue;
         // Never materialize near a player who advanced during a long warning.
         // Raised lanes retain their fixed x only while it remains safely ahead.
-        const event=warning.event,requested=event.spawnX??g.camera+492;
-        const x=Math.max(requested,g.camera+492,g.hans.x+220);
+        const event=warning.event,reference=g.logicCamera??g.camera,requested=event.spawnX??reference+492;
+        const x=Math.max(requested,reference+492,g.hans.x+220);
         // A player may outrun a short raised aisle while a row is announced.
         // Cancel that cart instead of dropping it from an unsupported spawn
         // onto the lower lane under a warning for the wrong height.
@@ -49,7 +49,7 @@
       for(const cart of this.carts)cart.update(dt,g);
       this.carts=this.carts.filter(c=>!c.gone);
     }
-    draw(ctx,g) {for(const cart of this.carts)if(cart.x>g.camera-30&&cart.x<g.camera+510)cart.draw(ctx,g);}
+    draw(ctx,g) {for(const cart of this.carts)if(cart.x>g.camera-30&&cart.x<g.camera+(g.viewWidth||480)+30)cart.draw(ctx,g);}
     drawWarnings(ctx,g) {
       if((g.state&&g.state!=='playing')||(g.boss&&(g.boss.active||g.boss.cry)))return;
       const P=H.P,S=H.Sprites;
@@ -60,9 +60,9 @@
         const approaching=this.carts.filter(c=>c.lane===lane.name&&Math.abs(c.y-lane.y)<1&&c.x>=g.hans.x&&c.x>g.camera+400);
         if(!warnings.length&&!approaching.length)continue;
         const y=Math.max(54,Math.min(224,Math.round(lane.y)-25)),blink=Math.floor(g.time*5)%2===0;
-        ctx.fillStyle=P.ink;ctx.fillRect(396,y,84,24);ctx.fillStyle=blink?P.orange:P.orangeLight;ctx.fillRect(398,y+2,80,20);
-        S.text(ctx,'Wagen! <',438,y+5,{color:P.ink,align:'center'});
-        S.text(ctx,lane.name,438,y+14,{color:P.ink,align:'center'});
+        const edge=g.viewWidth||480;ctx.fillStyle=P.ink;ctx.fillRect(edge-84,y,84,24);ctx.fillStyle=blink?P.orange:P.orangeLight;ctx.fillRect(edge-82,y+2,80,20);
+        S.text(ctx,'Wagen! <',edge-42,y+5,{color:P.ink,align:'center'});
+        S.text(ctx,lane.name,edge-42,y+14,{color:P.ink,align:'center'});
       }
     }
   };

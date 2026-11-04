@@ -10,7 +10,7 @@
         // jump, land on platforms and keep running harmlessly off their edges.
         this.vx=this.facing*155;H.Physics.move(this,dt,g.platforms);
         if(Math.floor(g.time*16)%3===0) g.particle(this.x+8,this.y+8,H.P.blue,1);
-        if(this.x<g.camera-60||this.x>g.camera+540||this.y>300) this.gone=true;
+        if(this.x<(g.logicCamera??g.camera)-60||this.x>(g.logicCamera??g.camera)+540||this.y>300) this.gone=true;
         return;
       }
       const speed=this.kind==='jumper'?30:32;

@@ -254,13 +254,30 @@
       if(variant%5===0){rect(ctx,P.inkLight,x+5,y+8,4,1);rect(ctx,P.inkLight,x+8,y+9,1,3);}else if(variant%3===0)rect(ctx,P.concreteLight,x+11,y+9,2,1);
     }
   }
+  const backdrops=new Map();
+  function backdrop(ctx,kind,width) {
+    const key=kind+width;
+    let image=backdrops.get(key);
+    if(!image){
+      image=document.createElement('canvas');image.width=width;image.height=270;
+      const c=image.getContext('2d',{alpha:false});
+      if(kind==='field'){
+        rect(c,P.sky,0,0,width,270);rect(c,P.skyLight,0,104,width,60);
+      }else{
+        rect(c,P.cream,0,0,width,270);rect(c,P.concreteLight,0,kind==='market'?185:172,width,98);
+        if(kind==='market'){rect(c,P.concrete,0,29,width,6);rect(c,P.woodLight,0,30,width,2);rect(c,P.concreteLight,0,91,width,2);}
+      }
+      // Only the current display widths are retained after orientation changes.
+      if(backdrops.size>=6)backdrops.clear();backdrops.set(key,image);
+    }
+    ctx.drawImage(image,0,0);
+  }
   function background(ctx,level,camera,time) {
     const field=level&&(level.theme==='field'||level.kind==='field'||level.id===2||/Sportplatz/.test(level.name||''));
     const market=level&&(level.theme==='market'||level.id===3);
+    const width=ctx.canvas.width;backdrop(ctx,market?'market':field?'field':'hall',width);
     camera=typeof camera==='number'?camera:(camera&&camera.x)||0;time=time||0;
     if(market){
-      rect(ctx,P.cream,0,0,480,270);rect(ctx,P.concreteLight,0,185,480,85);
-      rect(ctx,P.concrete,0,29,480,6);rect(ctx,P.woodLight,0,30,480,2);rect(ctx,P.concreteLight,0,91,480,2);
       for(let n=-1;n<5;n++){
         const x=Math.round(n*160-camera*.12%160);
         rect(ctx,P.concrete,x+11,35,5,151);rect(ctx,P.woodLight,x+12,36,2,148);
@@ -288,12 +305,11 @@
         const x=Math.round(n*184-camera*.31%184);
         rect(ctx,P.concrete,x+18,35,1,14);rect(ctx,P.concrete,x+90,35,1,14);rect(ctx,P.inkLight,x+13,49,83,4);rect(ctx,P.cream,x+16,53,77,3);
       }
-      rect(ctx,P.concrete,0,219,480,51);rect(ctx,P.concreteLight,0,220,480,2);
+      rect(ctx,P.concrete,0,219,width,51);rect(ctx,P.concreteLight,0,220,width,2);
       for(let n=0;n<11;n++){const x=Math.round((n*53-camera*.65)%500);rect(ctx,P.concreteLight,x,228+n%4*9,16,1);if(n%3===0)rect(ctx,P.inkLight,x+23,238,4,1);}
       // Broken loading-lane markings, deliberately quieter than the orange tags.
       for(let n=-1;n<9;n++){const x=Math.round(n*67-camera*.8%67);rect(ctx,P.cream,x,236,27,1);}
     }else if(field){
-      rect(ctx,P.sky,0,0,480,270);rect(ctx,P.skyLight,0,104,480,60);
       for(let n=-1;n<6;n++){
         const cx=Math.round(n*122-(camera*.08+time*1.6)%122), cy=37+(n%3)*11;
         rect(ctx,P.skyLight,cx,cy+5,42,9);rect(ctx,P.skyLight,cx+8,cy,25,7);rect(ctx,P.skyLight,cx+32,cy+4,19,6);
@@ -306,16 +322,15 @@
         const x=Math.round(n*268-camera*.27%268);
         rect(ctx,P.concrete,x+72,70,3,103);rect(ctx,P.concrete,x+52,66,43,6);rect(ctx,P.cream,x+54,67,8,3);rect(ctx,P.cream,x+65,67,8,3);rect(ctx,P.cream,x+76,67,8,3);rect(ctx,P.cream,x+87,67,6,3);
       }
-      rect(ctx,P.grassDark,0,164,480,106);
+      rect(ctx,P.grassDark,0,164,width,106);
       for(let n=-1;n<6;n++){
         const x=Math.round(n*112-camera*.42%112);
         rect(ctx,P.wood,x,158,90,8);rect(ctx,P.woodLight,x-6,171,101,5);rect(ctx,P.wood,x,182,90,4);rect(ctx,P.inkLight,x+7,166,3,31);rect(ctx,P.inkLight,x+78,166,3,31);
       }
-      rect(ctx,P.grass,0,199,480,71);rect(ctx,P.cream,0,207,480,2);
+      rect(ctx,P.grass,0,199,width,71);rect(ctx,P.cream,0,207,width,2);
       for(let n=0;n<22;n++){const x=Math.round((n*29-camera*.6)%500);rect(ctx,P.grassLight,x,217+(n*17)%43,3,1);}
-      rect(ctx,P.grassLight,0,236,480,1);
+      rect(ctx,P.grassLight,0,236,width,1);
     }else{
-      rect(ctx,P.cream,0,0,480,270);rect(ctx,P.concreteLight,0,172,480,98);
       for(let n=-1;n<6;n++){
         const x=Math.round(n*128-camera*.17%128);
         rect(ctx,P.wood,x+9,28,5,146);rect(ctx,P.woodLight,x+10,28,2,146);
@@ -324,7 +339,7 @@
         rect(ctx,P.concrete,x+28,113,79,3);rect(ctx,P.concrete,x+49,144,38,2);
         if(n%2===0){rect(ctx,P.woodLight,x+38,131,17,19);rect(ctx,P.cream,x+40,133,13,15);rect(ctx,P.blue,x+42,137,8,1);rect(ctx,P.wood,x+42,141,6,1);}
       }
-      rect(ctx,P.wood,0,28,480,6);rect(ctx,P.woodLight,0,29,480,2);
+      rect(ctx,P.wood,0,28,width,6);rect(ctx,P.woodLight,0,29,width,2);
       for(let n=-1;n<5;n++){
         const x=Math.round(n*147-camera*.28%147);
         rect(ctx,P.concrete,x+28,34,1,12);rect(ctx,P.concrete,x+97,34,1,12);rect(ctx,P.inkLight,x+23,46,81,4);rect(ctx,P.cream,x+26,50,74,3);
@@ -335,7 +350,7 @@
         for(let k=0;k<3;k++){const q=x+13+k*35;rect(ctx,P.concrete,q,159,25,19);rect(ctx,P.blueLight,q+2,161,21,13);rect(ctx,P.inkLight,q+10,178,3,3);rect(ctx,P.concreteLight,q-1,183,28,2);}
         rect(ctx,P.concreteLight,x+21,199,15,21);rect(ctx,P.inkLight,x+24,201,9,2);rect(ctx,P.orangeDark,x+25,217,2,1);
       }
-      rect(ctx,P.concrete,0,219,480,51);rect(ctx,P.concreteLight,0,220,480,2);
+      rect(ctx,P.concrete,0,219,width,51);rect(ctx,P.concreteLight,0,220,width,2);
       for(let n=0;n<10;n++){const x=Math.round((n*57-camera*.7)%500);rect(ctx,P.inkLight,x,237+n%3*11,6,1);rect(ctx,P.concreteLight,x+21,229+n%4*9,2,1);}
       // Kleine Wimpel, leicht versetzt statt einer sterilen symmetrischen Reihe.
       for(let n=-1;n<12;n++){

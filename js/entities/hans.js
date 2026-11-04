@@ -83,11 +83,11 @@
       if(this.buffer>0&&(this.coyote>0||this.jumps<2)) {
         const second=this.coyote<=0&&this.jumps>0;
         if(!this.grounded&&this.coyote<=0&&this.jumps===0) this.jumps=1;
-        if(this.jumps<2) {this.vy=-P.JUMP;this.jumps++;this.coyote=0;this.grounded=false;this.buffer=0;this.squash=.09;H.Audio.sfx(second?'doubleJump':'jump');game.dust(this.x+8,this.y+24,4);}
+        if(this.jumps<2) {this.vy=-P.JUMP;this.jumps++;this.coyote=0;this.grounded=false;this.buffer=0;this.squash=.09;H.Audio.sfx(second?'doubleJump':'jump');if(H.Mobile)H.Mobile.haptic('jump');game.dust(this.x+8,this.y+24,4);}
       }
       if(!I.held('jump')&&!I.held('up')&&this.vy< -115) this.vy+=1600*dt;
       if(I.pressed('attack')&&this.cooldown<=0) {
-        this.attackTime=SWING_DURATION;this.cooldown=.35;this.attackId++;this.attackFacing=this.facing;this.upAttack=I.held('up');H.Audio.sfx('whip');
+        this.attackTime=SWING_DURATION;this.cooldown=.35;this.attackId++;this.attackFacing=this.facing;this.upAttack=I.held('up');H.Audio.sfx('whip');if(H.Mobile)H.Mobile.haptic('attack');
       }
       const landed=this.grounded;
       P.move(this,dt,game.platforms);
@@ -102,7 +102,7 @@
     }
     hurt(game,fall=false) {
       if(this.invulnerable>0&&!fall) return;
-      this.hearts--;this.invulnerable=1.5;this.vx=-this.facing*150;this.vy=-140;game.shake=.16;H.Audio.sfx('hurt');
+      this.hearts--;this.invulnerable=1.5;this.vx=-this.facing*150;this.vy=-140;game.shake=.16;H.Audio.sfx('hurt');if(H.Mobile)H.Mobile.haptic('damage');
       if(fall) {this.x=game.checkpoint.x;this.y=game.checkpoint.y;this.vx=0;this.vy=0;}
       if(this.hearts<=0) game.gameOver();
     }

@@ -132,23 +132,11 @@ try {
   await shot('ende');
   await page.evaluate(()=>{HN.Game.score=7777;HN.Game.saveHighscore();});await page.reload({waitUntil:'load'});
   check(await page.evaluate(()=>HN.Game.highscore>=7777),'localStorage highscore survives reload');
-  // Mobile landscape: actual simultaneous pointer contacts routed by CDP.
-  await page.setViewport({width:896,height:414,isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  // Mobile input/orientation/PWA have their own Playwright device matrix.
+  // Keep this legacy file:// suite focused on all desktop game regressions.
+  await page.setViewport({width:1280,height:800,deviceScaleFactor:1});
+  await page.evaluate(()=>{HN.Game.startLevel(2);HN.Game.toastTime=0;});
   const client=await page.createCDPSession();
-  for(let levelIndex=0;levelIndex<3;levelIndex++){
-    await page.evaluate(i=>{HN.Input.clear();HN.Game.startLevel(i);},levelIndex);
-    const rect=await page.$eval('[data-action="right"]',e=>{document.querySelector('#touch-controls').hidden=false;const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});
-    const jump=await page.$eval('[data-action="jump"]',e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});
-    const mobileX=await page.evaluate(()=>HN.Game.hans.x);
-    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...rect,id:1},{...jump,id:2}]});await wait(180);
-    check(await page.evaluate(x=>HN.Game.hans.x>x+8&&HN.Game.hans.y<210,mobileX),'level '+(levelIndex+1)+' mobile multitouch: run and jump together');
-    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(50);
-    check(await page.evaluate(()=>!HN.Input.held('right')&&!HN.Input.held('jump')),'level '+(levelIndex+1)+' touch releases do not stick');
-  }
-  await shot('mobil-quer');
-  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});await wait(100);
-  check(await page.evaluate(()=>{const r=document.querySelector('#game').getBoundingClientRect();return r.width<=innerWidth&&r.x>=0&&r.y>=0;}),'portrait fits full canvas');
-  await shot('mobil-hoch');
   const art=await page.evaluate(()=>{
     const g=HN.Game;g.transition=0;g.hans.invulnerable=0;g.hans.hearts=3;g.hans.attackTime=.1;g.render();
     const allowed=new Set(Object.values(HN.P).map(c=>parseInt(c.slice(1),16))),data=document.querySelector('#game').getContext('2d').getImageData(0,0,480,270).data,extra=new Set();

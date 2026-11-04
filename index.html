@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#2b2420">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
   <meta name="description" content="Ein kleines, handgemachtes Browser-Abenteuer: drei Levels, ein Obmann und sehr viele Beschwerden. Komplett offline spielbar.">
   <title>Hans-networX – Der Obmann hat Dienst</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232b2420' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f8ab2d' d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z'/%3E%3C/svg%3E">
@@ -16,10 +19,33 @@
       <label>Musik <input id="music-volume" aria-label="Lautstärke Musik" type="range" min="0" max="1" step="0.05" value="0.35"></label>
       <label>Effekte <input id="effects-volume" aria-label="Lautstärke Effekte" type="range" min="0" max="1" step="0.05" value="0.65"></label>
     </div>
-    <nav id="touch-controls" aria-label="Touch-Steuerung" hidden>
-      <div class="touch-movement"><button data-action="left" aria-label="Links">◀</button><button data-action="right" aria-label="Rechts">▶</button><div class="touch-vertical"><button data-action="up" aria-label="Nach oben schlagen">↑</button><button data-action="down" aria-label="Ducken">↓</button></div></div>
-      <div class="touch-actions"><button data-action="jump">Springen</button><button data-action="attack">Peitsche</button></div>
+    <div id="mobile-hud" aria-label="Spielstand" hidden><span id="mobile-hearts"></span><span id="mobile-score"></span><span id="mobile-switches"></span><span id="mobile-level"></span></div>
+    <nav id="mobile-toolbar" aria-label="Spieloptionen" hidden>
+      <button id="mobile-pause" aria-label="Pause">Ⅱ</button><button id="mobile-mute" aria-label="Ton ausschalten">♪</button><button id="mobile-fullscreen" aria-label="Vollbild">⛶</button>
     </nav>
+    <nav id="touch-controls" aria-label="Touch-Steuerung" hidden>
+      <div id="stick-zone" aria-label="Bewegung: Daumen auflegen und ziehen"></div>
+      <div class="touch-dpad" hidden><button data-action="up" aria-label="Nach oben zielen">↑</button><button data-action="left" aria-label="Links">◀</button><button data-action="right" aria-label="Rechts">▶</button><button data-action="down" aria-label="Ducken">↓</button></div>
+      <div class="touch-actions"><button data-action="attack">Peitsche</button><button data-action="jump">Springen</button></div>
+    </nav>
+    <div id="virtual-stick" aria-hidden="true" hidden><div id="stick-thumb"></div></div>
+    <section id="mobile-menu" aria-label="Spielmenü" hidden>
+      <div class="mobile-panel"><p id="mobile-kicker"></p><h1 id="mobile-title"></h1><p id="mobile-description"></p><p id="mobile-result"></p>
+        <div id="mobile-menu-body"><div id="mobile-menu-buttons"></div><div id="mobile-pause-settings" hidden>
+          <div id="mobile-audio-slot"></div>
+          <div class="mobile-setting-grid">
+            <label>Händigkeit <select id="touch-handedness"><option value="right">Rechtshändig</option><option value="left">Linkshändig</option></select></label>
+            <label>Bewegung <select id="touch-movement"><option value="stick">Schwebender Stick</option><option value="dpad">Steuerkreuz</option></select></label>
+            <label>Tastengröße <input id="touch-size" type="range" min="0.85" max="1.3" step="0.05" value="1"></label>
+            <label>Deckkraft <input id="touch-opacity" type="range" min="0.35" max="1" step="0.05" value="0.7"></label>
+            <label class="vibration-setting">Vibration <input id="touch-vibration" type="checkbox" checked></label>
+          </div>
+        </div></div>
+        <div id="mobile-controls-help" hidden><div class="controls-sketch" aria-hidden="true"><span>↕<br>↔</span><span>Peitsche<br>◎ Springen</span></div><p>Stick ziehen: laufen / ducken / nach oben zielen.<br>Zweimal Springen: Doppelsprung. Oben + Peitsche: Hochschlag.</p><p>Wagen überspringen. Mappen und Bälle zurückschlagen.</p></div>
+      </div>
+    </section>
+    <section id="rotate-notice" role="status" hidden><div class="phone-icon" aria-hidden="true"></div><h2>Bitte Gerät drehen</h2><p>Hans braucht Platz fürs Kabel.</p><p>Im Querformat geht’s weiter.</p></section>
+    <p id="mobile-hint" role="status" hidden></p>
     <p id="announcer" class="visually-hidden" aria-live="polite"></p>
     <noscript>Zum Spielen bitte JavaScript aktivieren. Danach funktioniert alles ohne Internet.</noscript>
   </main>
@@ -28,6 +54,7 @@
   <script src="js/sprites.js"></script>
   <script src="js/input.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/mobile.js"></script>
   <script src="js/physics.js"></script>
   <script src="js/entities/hans.js"></script>
   <script src="js/entities/enemies.js"></script>
@@ -40,5 +67,6 @@
   <script src="js/levels/level2.js"></script>
   <script src="js/levels/level3.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

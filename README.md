@@ -9,7 +9,7 @@ keine Gewaltgrafiken und keine externen Ressourcen.
 
 `index.html` im Browser öffnen, zum Beispiel per Doppelklick. Es gibt keinen
 Build, keine Installation und keine Internetverbindung. Musik startet erst
-nach einer Eingabe. Empfohlen ist ein aktueller Browser mit Canvas 2D und
+nach einer Eingabe (mobil nach dem ersten Tippen). Empfohlen ist ein aktueller Browser mit Canvas 2D und
 WebAudio; ohne WebAudio bleibt das Spiel spielbar und stumm.
 
 Alternativ im Projektordner `python3 -m http.server 8000` ausführen und
@@ -35,11 +35,30 @@ Die Figur läuft mit 120 Pixeln/s; der Sprungimpuls ist 285 Pixel/s bei einer
 Schwerkraft von 900 Pixel/s². Das ergibt etwa 45 Pixel Sprunghöhe, mit dem
 Doppelsprung etwa 90 Pixel.
 
-Touch-Buttons erscheinen nach der ersten Berührung. Bewegung, Springen und
-Peitsche lassen sich gleichzeitig halten. Die kleinen zusätzlichen ↑/↓-Tasten
-dienen auch zum Schlag nach oben und zum Ducken. Pause und Ton sind im HUD
-rechts oben antippbar. Im Pausenmenü gibt es getrennte Regler für Musik und
-Effekte. Verlässt das Spiel den Fokus, pausiert es automatisch.
+Auf Smartphones/Touch-Geräten erscheint eine eigene mobile Oberfläche. Die
+Spielsteuerung erscheint beim ersten Touch und verschwindet bei jeder
+Tastatureingabe; die nächste Berührung blendet sie wieder ein. Es wird kein
+User-Agent ausgewertet. Die mobile Oberfläche erkennt Fähigkeiten über
+`matchMedia('(pointer: coarse)')` und tatsächliche Pointer-/Touch-Ereignisse.
+
+- Links erscheint der schwebende Stick am Berührungspunkt: links/rechts laufen,
+  unten ducken, oben zielen. **Oben + Peitsche** schlägt nach oben, ohne zu springen.
+- Rechts liegen **Springen** (größer) und **Peitsche**. Zweimaliges Tippen auf
+  Springen ergibt den Doppelsprung. Mehrere Finger funktionieren gleichzeitig.
+- Oben liegen getrennte Tasten für Pause, Ton und Vollbild. Pause wird erst beim
+  Loslassen innerhalb der Taste ausgelöst; ein abgebrochener Kontakt pausiert nicht.
+- Im Pausenmenü: Stick oder festes Steuerkreuz, Links-/Rechtshänder, Tastengröße,
+  Deckkraft und Vibration; außerdem getrennte Musik-/Effektlautstärken.
+  Touch-Einstellungen bleiben in `hans-networx-touch` gespeichert;
+  bei gesperrtem Speicher funktionieren sie für die laufende Sitzung.
+
+Das Spiel ist Querformat-First. Im Hochformat erscheint während des Spielens
+»Bitte Gerät drehen« und die gesamte Simulation samt Musik hält an. Beim
+Zurückdrehen geht es weiter. Titel, Steuerung, Pause und Ergebnis-Menüs bleiben
+auch im Hochformat lesbar und bedienbar. Nach Fokusverlust, ausgeblendetem Tab,
+Seitenwechsel oder Audio-Unterbrechung bleibt dagegen das Pausenmenü stehen;
+zum Weiterspielen bewusst **Weiter** wählen. Der erste Pausentitel pro Level
+bleibt »Auch der Obmann braucht mal Pause«.
 
 ## Spielregeln
 
@@ -87,10 +106,15 @@ laufende Sitzung. Ein kompletter Spielstand wird nicht gespeichert.
 
 ```text
 index.html                 Offline-Einstieg mit klassischen script-Tags
-css/style.css              Letterboxing, native Regler und Touch-Buttons
+css/style.css              Desktop-Letterboxing, Safe-Areas und mobile DOM-Oberfläche
 js/palette.js              zentrale Farbpalette
 js/sprites.js              Pixelgrafik, Bitmap-Schrift und Parallax-Hintergründe
-js/input.js                Tastatur und Pointer-/Multitouch-Eingaben
+js/input.js                Tastatur, schwebender Stick und Pointer-/Multitouch-Eingaben
+js/mobile.js               mobile Menüs, HUD, Einstellungen, Haptik und Vollbild
+js/pwa.js                  optionale Registrierung auf sicheren HTTP(S)-Ursprüngen
+manifest.webmanifest       Installation, Querformat und App-Icons
+service-worker.js          versionierter Offline-Cache
+assets/icons/              reproduzierbare Pixel-Icons ohne echte Logos
 js/audio.js                fünf prozedurale Musik-Loops, Effekte und Jingles
 js/physics.js              gemeinsame Bewegung und Plattformkollision
 js/entities/hans.js        Figur, Sprünge, Kabel und Schaden
@@ -106,20 +130,40 @@ js/levels/level3.js         Lindorfy Gastro Großmarkt, Regalwege und Wagen-Well
 js/main.js                 60-Hz-Loop, Zustände, Kamera, HUD und Menüs
 assets/manifest.js         optionale PNG-Ersetzungen
 scripts/                   Geometrie-, Mechanik- und optionale Browsertests
-tests/                     Browser-Prüfbericht und Screenshots
+tests/                     Desktop-/Mobile-Prüfberichte und Screenshots
 ```
 
 Der feste Zeitschritt beträgt 1/60 s. Ein Akkumulator entkoppelt die Simulation
 von der Bildschirmfrequenz; Nachholen nach längeren Unterbrechungen ist begrenzt.
 Die Spielwelt wird nur im Kameraumfeld gezeichnet und Gegner werden nur in
-der Nähe simuliert. Die interne Auflösung bleibt immer 480 × 270.
+der Nähe simuliert.
 
-Bei ausreichendem Platz wird ganzzahlig mit Letterboxing skaliert. **Bewusste
-Ausnahme:** Auf Hochformat-Displays unter 480 CSS-Pixel Breite wird auf die
-Fensterbreite verkleinert, damit die gesamte Spielfläche sichtbar bleibt.
-Volle Sichtbarkeit, ganzzahlige Skalierung und 480 interne Pixel sind dort
-gleichzeitig nicht möglich. Das Hochformat-HUD nutzt größere Schrift und
-zwei Zeilen. Querformat bietet den größeren Spielausschnitt auf dem Display.
+Die Desktop-Auflösung bleibt 480 × 270, bei ausreichendem Platz ganzzahlig
+mit Letterboxing skaliert. Mobil wird gebrochen nach der verfügbaren Höhe
+skaliert und gegebenenfalls auf die Breite eingepasst. Der Pixelpuffer ist
+höchstens **576 × 270**, unabhängig vom Device-Pixel-Ratio; auch DPR 3 erzeugt
+keinen riesigen Renderpuffer. Breite Displays zeigen bis zu 96 zusätzliche
+Weltpixel hinter Hans. Die ursprüngliche 480-Pixel-Referenzkamera steuert
+Gegneraktivierung, Flucht und Wagen-Spawns über Weltpositionen; die zusätzliche
+Sicht verändert keine Begegnungen. Direkt am Levelanfang wird die Kamera bei
+x=0 begrenzt.
+
+`100dvh`, `viewport-fit=cover` und Safe-Area-Abstände berücksichtigen die
+Adressleiste, Notch und Gestenleiste. Resize, Orientation und Visual-Viewport-
+Änderungen passen die Darstellung neu an. Die Seite scrollt nicht; Browser-
+Zoom, Pull-to-Refresh, Kontextmenü und Textmarkierung werden unterdrückt.
+DOM-Trefferflächen hängen nicht von der Canvas-Skalierung ab und sind mindestens
+48 × 48 CSS-Pixel groß. Das mobile DOM-HUD bleibt bei mindestens 12 CSS-Pixeln;
+Sprechblasen werden bei Bedarf größer und erscheinen weiterhin nur einzeln.
+
+Statische Hintergrund-Farbschichten liegen in wiederverwendeten separaten
+Canvases. Partikel werden begrenzt und wiederverwendet, entfernte Partikel ohne
+neue Filter-Arrays aussortiert; Sprechblasen-/Hinweistexte werden zwischengespeichert.
+Nach zwei aufeinanderfolgenden Messfenstern von je zwei Sekunden unter 50 FPS
+reduziert das Spiel ausschließlich Partikel und Hintergrundanimationen für die
+laufende Sitzung. Physik, Gegner, Kollisionen und Schwierigkeit bleiben gleich.
+Der 60-Hz-Akkumulator bleibt auch bei 90-/120-Hz-Displays unabhängig von der
+Renderfrequenz. Das ist keine Garantie für 60 FPS auf jedem Gerät.
 
 ## Level und Entscheidungen
 
@@ -171,7 +215,8 @@ ein neuer Levelstart oder eine neue Runde schon.
 Die gesamte Grafik entsteht aus Rechtecken, Linien und einer eingebetteten
 5×7-Bitmap-Schrift samt Kleinbuchstaben und Umlauten. Orange hebt Hans und
 wichtige Elemente hervor; der Rest bleibt bei warmen Holz-, Beton- und
-Grastönen. Keine Bilddateien, Webfonts, Verläufe, Filter oder Leuchteffekte.
+Grastönen. Keine externen Spielgrafiken, Webfonts, Verläufe, Filter oder Leuchteffekte.
+Nur die installierbaren App-Icons sind lokal erzeugte PNGs.
 Musik und Effekte entstehen im Browser aus Oszillatoren und Rauschen.
 
 ## Inhalte ändern und erweitern
@@ -296,17 +341,142 @@ node scripts/browser-smoke.mjs
 
 Er startet das Spiel direkt per `file://` mit deaktiviertem Netz, prüft echte
 Tastatureingaben, Pause, Menüregler, Kampf, Checkpoint-Neustart, Levelwechsel,
-Boss-Abschluss, Speicherung und emuliertes Multitouch in beiden Ausrichtungen.
-Alle drei Levels werden mit echter Tastatur- und emulierter Touch-Eingabe
-geprüft; außerdem beide Levelwechsel, Einkaufswagen-Ankündigung und Kontakt,
+Boss-Abschluss, Speicherung sowie die bestehenden Spielregeln.
+Alle drei Levels werden mit echter Tastatureingabe geprüft; außerdem beide
+Levelwechsel, Einkaufswagen-Ankündigung und Kontakt,
 Kassier-Phasen, seine Sprechblase und das abschließende Finale.
 Für gezielte Zustandsprüfungen positioniert er Figuren über `HN.Game`; er ist
 kein kompletter menschlicher Durchlauf. Er schreibt `tests/browser-results.json`
 und Screenshots von Titel, allen drei Levels, Pause, beiden Bossen, Warnung,
-Einkaufswagen, Speisekarte, Rechnungsabschluss, Ende und Mobilansichten.
+Einkaufswagen, Speisekarte, Rechnungsabschluss und Ende. Aktuelle Mobile-
+Screenshots erzeugt die separate Playwright-Prüfung weiter unten.
 Es wurde in Chromium getestet, nicht auf echten iOS-/Android-Geräten.
 
-Als nächste Ausbaustufe bieten sich eigene Sprite-Sheets, ein kurzer Testabend
-zum Abstimmen der Schwierigkeit und statisches Hosting des unveränderten Ordners an.
-# hansnetworx
-# hansnetworx
+
+## Installation und Offline-Betrieb (PWA)
+
+Der gesamte Projektordner lässt sich ohne Build auf einem statischen
+HTTPS-Webserver bereitstellen. Das Manifest heißt `manifest.webmanifest`,
+der App-Name **Hans-networX**, Anzeigemodus `fullscreen`, bevorzugte Ausrichtung
+`landscape`. Creme/Dunkelbraun und Orange `#f8ab2d` folgen der Spielpalette.
+Manche Browser ignorieren Ausrichtungs-/Vollbildwünsche; der Drehhinweis bleibt
+als Fallback aktiv. Der Vollbildknopf verwendet die verfügbare Fullscreen API.
+Ohne Unterstützung erscheint der Hinweis: im Browsermenü/Teilen-Menü
+»Zum Home-Bildschirm« hinzufügen und von dort starten.
+
+`js/pwa.js` registriert den Service Worker nur über HTTPS bzw. localhost.
+Nach erfolgreich abgeschlossenem ersten Laden und installierter Offline-Shell
+funktionieren alle drei Levels ohne Netz, einschließlich Musik und Grafiken.
+`file://` startet weiterhin über klassische Script-Tags ohne Service Worker.
+Eine lokale unverschlüsselte WLAN-IP reicht zum Spielen, gilt aber gewöhnlich
+**nicht** als sicherer Ursprung für Service Worker, Installation und Wake Lock.
+Der Wake Lock hält den Bildschirm nur während aktiven Spielens wach, soweit
+Browser und Energiesparmodus dies erlauben; fehlende APIs werfen keinen Fehler.
+
+Bei **jedem Asset-Update** `CACHE_VERSION` in `service-worker.js` erhöhen
+(z. B. `mobile-v1` → `mobile-v2`) und den gesamten Ordner gemeinsam hochladen.
+Der neue Worker installiert die komplette Shell, übernimmt dann die Seiten
+und entfernt ältere Spiel-Caches. Die bereits geöffnete Runde behält ihre
+laufenden Skripte; nach dem Update neu laden. Zum gezielten Zurücksetzen im
+Browser unter Entwicklertools → Application/Speicher den Service Worker
+abmelden und den Cache `hans-networx-*` löschen, danach online neu laden.
+Optional eingetragene Sprite-PNGs werden beim Abrufen gecacht und müssen für
+Offline-Verfügbarkeit mindestens einmal geladen worden sein.
+
+Die neun Icon-Größen 72, 96, 128, 144, 152, 180, 192, 384 und 512 Pixel entstehen
+reproduzierbar mit Python 3 ohne Zusatzpakete:
+
+```sh
+python3 scripts/generate-icons.py
+```
+
+Das Motiv ist ein erfundener Pixel-Switch mit Kabel aus der zentralen Palette,
+kein echtes Logo; 192/512 sind auch als maskierbare Icons verwendbar.
+
+## Auf dem echten Handy testen
+
+1. Rechner und Handy mit demselben WLAN verbinden. Im Projektordner
+   `python3 -m http.server 8000 --bind 0.0.0.0` starten.
+2. Die lokale IPv4-Adresse des Rechners feststellen (Linux z. B. `hostname -I`)
+   und auf dem Handy `http://192.168.x.y:8000` mit dieser Adresse öffnen.
+   Falls nötig den lokalen Port 8000 in der Firewall für das eigene WLAN erlauben.
+3. Im Querformat starten: gleichzeitig Stick, Sprung und Peitsche halten,
+   Doppelsprung, Ducken und Hochschlag prüfen. Danach Steuerkreuz, gespiegeltes
+   Layout, Größe und Deckkraft ausprobieren und neu laden.
+4. Während eines Sprungs drehen: Im Hochformat darf nichts weiterlaufen;
+   zurückdrehen setzt fort. Titel-/Pausenmenüs auch hochkant prüfen.
+5. Ton nach erstem Tippen, Musik-/Effektregler, Stummschalten und kurze
+   Vibration bei Sprung, Schlag und Schaden prüfen. App wechseln, Bildschirm
+   sperren und einen echten Anruf/Systemdialog testen: Rückkehr ins Pausenmenü,
+   Musik erst nach **Weiter** fortsetzen.
+6. Für PWA/Wake Lock eine HTTPS-Bereitstellung mit gültigem Zertifikat verwenden.
+   Vollbildknopf bzw. »Zum Home-Bildschirm«/»App installieren« testen. Nach
+   abgeschlossenem ersten Laden Flugmodus aktivieren und die installierte App
+   neu starten; alle drei Levels und Musik müssen verfügbar bleiben. Den
+   Bildschirm im aktiven Spiel auf automatisches Ausschalten prüfen.
+
+Die Browseremulation kann echte iOS-/Android-Regeln für Ton, Vibration,
+Notch/Gestenleiste, Akku-Wake-Lock, Vollbild, Installation und Anrufe nicht
+vollständig nachbilden. Diese Punkte wurden **nicht auf physischen Geräten**
+geprüft. Vibration fehlt beispielsweise in manchen Browsern vollständig;
+Vollbild und Wake Lock können vom Betriebssystem verweigert werden. Die App
+bleibt dabei spielbar. Es gibt weiterhin keinen gespeicherten Spielstand.
+
+## Mobile-Prüfung und Annahmen
+
+Der zusätzliche Test verwendet **Playwright** mit einer vorhandenen
+Chromium-Installation; keine dieser Abhängigkeiten wird vom Spiel geladen:
+
+```sh
+node scripts/mobile-smoke.mjs
+node scripts/test-mobile-runtime.mjs
+```
+
+`PLAYWRIGHT_MODULE` und `CHROMIUM_PATH` können auf bestehende Installationen
+zeigen. Der Test startet einen lokalen HTTP-Server und prüft iPhone SE
+(667 × 375), iPhone Pro Max (932 × 430), Pixel 7 (915 × 412), Tablet (1024 × 768)
+sowie die jeweiligen Hochformate. Screenshots für Titel, Level, Pause und
+Drehhinweis liegen in `tests/screenshots-mobile/`, Messdaten und Einzelprüfungen
+in `tests/mobile-results.json`. Zusätzlich bleiben die Node-Mechanikprüfungen
+und der umfassende Desktop-/Level-Browsertest erhalten.
+
+Stand **3. November 2026**: Alle drei Geometrieprüfungen, **15 Mechaniktests**,
+**14 Großmarkt-Tests**, **42 Desktop-Browserprüfungen**, **140 mobile
+Playwright-Prüfungen** und **19 ergänzende Laufzeitprüfungen** bestanden. Kein Konsolenfehler in den Browserläufen.
+Geprüft wurden unter anderem alle drei Levels mit Touch, dreifaches Multitouch,
+48-Pixel-Bedienelemente einschließlich Reglern, persistente Einstellungen,
+Hybrid-Wechsel, alle mobilen Menüs, Hochformat-/Hintergrundpause, verzögerter
+Audiostart sowie AudioContext-Suspendierung, Offline-Neuladen über den Service
+Worker, `file://` und gesperrter lokaler Speicher. Haptik wurde anhand der
+API-Aufrufe mit einem Stub geprüft, nicht durch fühlbare Vibration.
+
+Bei **4× CPU-Drosselung** in Chromium, Level 3 bei x=6050 und 915 × 412 CSS-Pixeln,
+über fünf Sekunden: **60,07 FPS**, 95. Perzentil der Frame-Abstände **16,7 ms**;
+Simulation plus Zeichnen im separaten 180-Schritte-Mittel **0,63 ms**. Das ist eine
+Messung auf dem Entwicklungsrechner mit Emulation, kein Handy-Benchmark.
+Kontrollierte 30-/60-/90-/120-Hz-Renderzeitstempel ergaben in zehn Sekunden
+599–600 feste Logikschritte (höchstens ein Schritt Rundungsabweichung); nur
+bei 30 FPS wurde automatisch die visuelle Qualität reduziert. 18 Screenshots
+wurden visuell geprüft, einschließlich aktivem Stick und Boss-Sprechblase.
+
+Die ergänzende Playwright-Prüfung `scripts/test-mobile-runtime.mjs` protokolliert
+in `tests/mobile-runtime-results.json` identische Gegner-/Wagenabläufe bei
+480 und 576 Pixeln Sichtbreite. API-Stubs prüfen Wake-Lock-Anforderung und
+Freigabe bei Pause, Drehen, Hintergrund und Titel sowie Vollbild-Ein-/Ausstieg
+und den Home-Bildschirm-Hinweis bei fehlender API. Diese Stubs belegen die
+Programmlogik; tatsächliches Wachhalten und Vollbild auf Hardware bleiben
+Teil der oben beschriebenen Handy-Prüfung.
+
+Annahmen: Die bestehende Canvas-/Classic-Script-Struktur ohne Build bleibt
+erhalten. Touch-Einstellungen werden lokal, kein Spielstand gespeichert. Der
+zusätzliche Kameraausschnitt bleibt überwiegend hinter Hans, damit Welt-Trigger
+und Schwierigkeit identisch bleiben. Automatisches Zurückdrehen setzt nur die
+Orientierungsunterbrechung fort; Hintergrund-/Audio-Unterbrechungen verlangen
+**Weiter**. Haptik, Vollbild, Wake Lock und PWA-Installation sind optionale
+Browserfähigkeiten mit Fallback. Bestehende Leveldaten, Bosswerte, Sammelregeln
+und Easter-Egg-Texte wurden nicht verändert.
+
+Geändert wurden die mobile Eingabe mit schwebendem Stick und Steuerkreuz,
+mobile HUD-/Menü-Oberflächen und gespeicherte Bedienoptionen, Safe-Area-/
+Orientierungsverhalten, Unterbrechungs-/Audiobehandlung, optionale System-APIs,
+Offline-Installation mit Pixel-Icons und die beschriebenen Render-Optimierungen.

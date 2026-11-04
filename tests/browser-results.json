@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-02T19:43:43.830Z",
+  "date": "2026-11-03T20:57:54.669Z",
   "checks": [
     "480×270 internal canvas, offline file:// start",
     "integer 2× scaling with letterboxing",
@@ -39,18 +39,11 @@
     "cashier defeat clears danger and leaves a receipt before the exit",
     "the final victory screen follows only level 3",
     "localStorage highscore survives reload",
-    "level 1 mobile multitouch: run and jump together",
-    "level 1 touch releases do not stick",
-    "level 2 mobile multitouch: run and jump together",
-    "level 2 touch releases do not stick",
-    "level 3 mobile multitouch: run and jump together",
-    "level 3 touch releases do not stick",
-    "portrait fits full canvas",
     "gameplay pixels use only the central palette: ",
-    "simulation + render under 16.67 ms with 4× CPU throttle (2.46 ms average)",
+    "simulation + render under 16.67 ms with 4× CPU throttle (0.83 ms average)",
     "game remains playable when localStorage is denied",
     "zero browser errors, warnings or failed requests: "
   ],
-  "frameMsWith4xThrottle": 2.457222222205665,
+  "frameMsWith4xThrottle": 0.8311111111090415,
   "errors": []
 }

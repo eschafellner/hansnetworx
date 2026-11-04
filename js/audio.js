@@ -6,6 +6,7 @@
   let noiseBuffer = null, timer = null, nextStepAt = 0, step = 0;
   let trackName = null, paused = false, muted = false;
   let musicVolume = 0.32, effectsVolume = 0.62;
+  let volumeChosen = false, mobileDefault = false;
   const musicVoices = new Set();
   const midi = n => 440 * Math.pow(2, (n - 69) / 12);
   const clamp = value => Math.max(0, Math.min(1, Number(value) || 0));
@@ -153,6 +154,10 @@
       if (!Constructor) return;
       try {
         context = new Constructor();
+        context.addEventListener('statechange', function () {
+          // Mobile OS interruptions can suspend audio without hiding the page.
+          if ((context.state === 'interrupted' || context.state === 'suspended') && HN.Game) HN.Game.autoPause();
+        });
         master = context.createGain();
         musicBus = context.createGain();
         effectsBus = context.createGain();
@@ -171,7 +176,7 @@
         return;
       }
     }
-    if (context.state === 'suspended') {
+    if (context.state !== 'running' && context.state !== 'closed') {
       const pending = context.resume();
       if (pending && pending.catch) pending.catch(function () {});
     }
@@ -258,9 +263,12 @@
 
   HN.Audio = {
     unlock: unlock,
+    suspend: function () {if(context&&context.state==='running'){const pending=context.suspend();if(pending&&pending.catch)pending.catch(function(){});}},
+    useMobileDefaults: function () {if(!mobileDefault){mobileDefault=true;if(!volumeChosen){musicVolume=.22;applyVolumes();}}},
     setTrack: setTrack,
     sfx: sfx,
     setVolumes: function (music, effects) {
+      volumeChosen = true;
       musicVolume = clamp(music);
       effectsVolume = clamp(effects);
       applyVolumes();
