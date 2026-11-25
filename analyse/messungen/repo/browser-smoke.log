@@ -1,0 +1,42 @@
+OK 480×270 internal canvas, offline file:// start
+OK integer 2× scaling with letterboxing
+OK menu up navigation does not accidentally confirm
+OK mouse opens controls
+OK real keyboard movement
+OK real keyboard double jump
+OK first-pause Easter egg
+OK pause freezes simulation
+OK independent pause music volume
+OK effects volume leaves music volume unchanged
+OK later pause normal title
+OK mute shortcut
+OK cable hit: crying enemy, zero points
+OK a jumper hit while rising follows gravity and lands harmlessly
+OK keyboard crouch
+OK upward cable swing in the air
+OK patchfield checkpoint activates on contact
+OK five-heart damage and Game Over
+OK unlimited retry at the last checkpoint
+OK hall exit completes first level
+OK level 2 keyboard run and jump
+OK pause Easter egg resets in second level
+OK eight-hit Oberfan encounter
+OK Oberfan opens cabin and leads to a level summary
+OK third level starts from the second level summary
+OK level 3 keyboard run and jump
+OK first-pause Easter egg also applies to level 3
+OK second pause in level 3 uses the normal title
+OK a cart is visibly announced before it exists
+OK the whip cannot destroy a shopping cart
+OK cart contact costs exactly one heart and grants immunity
+OK ten-hit cashier encounter activates
+OK cashier complaint remains visible while approaching from 190px
+OK cashier speech bubble uses Zu teuer!
+OK cashier phase 2 throws two invoice folders
+OK cashier defeat clears danger and leaves a receipt before the exit
+OK the final victory screen follows only level 3
+OK localStorage highscore survives reload
+OK gameplay pixels use only the central palette: 
+OK simulation + render under 16.67 ms with 4× CPU throttle (0.82 ms average)
+OK game remains playable when localStorage is denied
+OK zero browser errors, warnings or failed requests: 

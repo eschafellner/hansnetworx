@@ -73,7 +73,7 @@ try {
     return{hit,vy,landed:e.grounded&&e.y===216,harmless:h.hearts===5};
   });
   check(flight.hit&&flight.vy<0&&flight.landed&&flight.harmless,'a jumper hit while rising follows gravity and lands harmlessly');
-  await page.evaluate(()=>{const h=HN.Game.hans;h.x=220;h.y=216;h.vx=0;h.vy=0;h.attackTime=0;});
+  await page.evaluate(()=>{const h=HN.Game.hans;HN.Game.hitStop=0;h.x=220;h.y=216;h.vx=0;h.vy=0;h.attackTime=0;});
   await page.keyboard.down('ArrowDown');await wait(50);
   check(await page.evaluate(()=>HN.Game.hans.crouch),'keyboard crouch');await page.keyboard.up('ArrowDown');
   await wait(300);await page.keyboard.down('ArrowUp');await page.keyboard.down('x');await wait(40);

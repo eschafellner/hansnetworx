@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-03T20:57:54.669Z",
+  "date": "2026-11-25T20:31:49.521Z",
   "checks": [
     "480×270 internal canvas, offline file:// start",
     "integer 2× scaling with letterboxing",
@@ -40,10 +40,10 @@
     "the final victory screen follows only level 3",
     "localStorage highscore survives reload",
     "gameplay pixels use only the central palette: ",
-    "simulation + render under 16.67 ms with 4× CPU throttle (0.83 ms average)",
+    "simulation + render under 16.67 ms with 4× CPU throttle (0.82 ms average)",
     "game remains playable when localStorage is denied",
     "zero browser errors, warnings or failed requests: "
   ],
-  "frameMsWith4xThrottle": 0.8311111111090415,
+  "frameMsWith4xThrottle": 0.8216666666661493,
   "errors": []
 }

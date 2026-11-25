@@ -1,0 +1,270 @@
+{
+  "browser": "153.0.8010.12",
+  "result": [
+    {
+      "config": {
+        "name": "Desktop",
+        "w": 1280,
+        "h": 800,
+        "rate": 1,
+        "seconds": 185
+      },
+      "frames": {
+        "frames": 11100,
+        "seconds": 184.9926000000053,
+        "fps": 60.00240009600212,
+        "p50ms": 16.69999999999709,
+        "p95ms": 16.70000000001164,
+        "p99ms": 16.80000000000291,
+        "over25ms": 0,
+        "maxMs": 16.800000000017462,
+        "game": {
+          "fps": 60.00198353664567,
+          "lowQuality": false
+        },
+        "state": "playing",
+        "elapsed": 186.51666666670724,
+        "folders": 1
+      },
+      "memory": [
+        {
+          "at": 0.002,
+          "used": 3379832,
+          "total": 6352896,
+          "nodes": 305,
+          "listeners": 128
+        },
+        {
+          "at": 5.002,
+          "used": 2926324,
+          "total": 6352896,
+          "nodes": 308,
+          "listeners": 247
+        },
+        {
+          "at": 30.003,
+          "used": 3335004,
+          "total": 4780032,
+          "nodes": 308,
+          "listeners": 846
+        },
+        {
+          "at": 60.006,
+          "used": 3347836,
+          "total": 4517888,
+          "nodes": 274,
+          "listeners": 253
+        },
+        {
+          "at": 90.002,
+          "used": 3058360,
+          "total": 3993600,
+          "nodes": 274,
+          "listeners": 375
+        },
+        {
+          "at": 120.007,
+          "used": 3386472,
+          "total": 4255744,
+          "nodes": 274,
+          "listeners": 338
+        },
+        {
+          "at": 150.006,
+          "used": 3200140,
+          "total": 3993600,
+          "nodes": 274,
+          "listeners": 294
+        },
+        {
+          "at": 180.002,
+          "used": 2597680,
+          "total": 3731456,
+          "nodes": 274,
+          "listeners": 255
+        },
+        {
+          "at": 185.002,
+          "used": 3306388,
+          "total": 4255744,
+          "nodes": 274,
+          "listeners": 373
+        }
+      ],
+      "postGC": {
+        "usedSize": 2418488,
+        "totalSize": 3207168,
+        "embedderHeapUsedSize": 624896,
+        "backingStorageSize": 303726
+      }
+    },
+    {
+      "config": {
+        "name": "Desktop, 4× CPU",
+        "w": 1280,
+        "h": 800,
+        "rate": 4,
+        "seconds": 14
+      },
+      "frames": {
+        "frames": 842,
+        "seconds": 14.03280000000009,
+        "fps": 60.0022803717002,
+        "p50ms": 16.699999999999818,
+        "p95ms": 16.799999999999272,
+        "p99ms": 16.800000000000182,
+        "over25ms": 0,
+        "maxMs": 16.80000000000109,
+        "game": {
+          "fps": 59.99999999999996,
+          "lowQuality": false
+        },
+        "state": "playing",
+        "elapsed": 15.550000000000352,
+        "folders": 0
+      },
+      "memory": [
+        {
+          "at": 0.002,
+          "used": 3219140,
+          "total": 6090752,
+          "nodes": 305,
+          "listeners": 127
+        },
+        {
+          "at": 5.002,
+          "used": 3567688,
+          "total": 6352896,
+          "nodes": 308,
+          "listeners": 246
+        },
+        {
+          "at": 14.007,
+          "used": 2971140,
+          "total": 6352896,
+          "nodes": 308,
+          "listeners": 463
+        }
+      ],
+      "postGC": {
+        "usedSize": 2120364,
+        "totalSize": 2682880,
+        "embedderHeapUsedSize": 1033936,
+        "backingStorageSize": 303726
+      }
+    },
+    {
+      "config": {
+        "name": "667×375, DPR 3",
+        "w": 667,
+        "h": 375,
+        "mobile": true,
+        "rate": 1,
+        "seconds": 14
+      },
+      "frames": {
+        "frames": 840,
+        "seconds": 13.999400000000085,
+        "fps": 60.00257153877987,
+        "p50ms": 16.699999999999818,
+        "p95ms": 16.700000000000728,
+        "p99ms": 16.80000000000109,
+        "over25ms": 0,
+        "maxMs": 16.80000000000109,
+        "game": {
+          "fps": 60.00198353664576,
+          "lowQuality": false
+        },
+        "state": "playing",
+        "elapsed": 15.516666666667017,
+        "folders": 0
+      },
+      "memory": [
+        {
+          "at": 0.002,
+          "used": 3812236,
+          "total": 7987200,
+          "nodes": 322,
+          "listeners": 144
+        },
+        {
+          "at": 5.001,
+          "used": 3733196,
+          "total": 8773632,
+          "nodes": 325,
+          "listeners": 263
+        },
+        {
+          "at": 14.007,
+          "used": 4356968,
+          "total": 5890048,
+          "nodes": 325,
+          "listeners": 480
+        }
+      ],
+      "postGC": {
+        "usedSize": 2948320,
+        "totalSize": 4055040,
+        "embedderHeapUsedSize": 977376,
+        "backingStorageSize": 304491
+      }
+    },
+    {
+      "config": {
+        "name": "667×375, DPR 3, 4× CPU",
+        "w": 667,
+        "h": 375,
+        "mobile": true,
+        "rate": 4,
+        "seconds": 14
+      },
+      "frames": {
+        "frames": 841,
+        "seconds": 14.01620000000009,
+        "fps": 60.00199768838876,
+        "p50ms": 16.69999999999891,
+        "p95ms": 16.700000000000728,
+        "p99ms": 16.80000000000109,
+        "over25ms": 0,
+        "maxMs": 16.80000000000109,
+        "game": {
+          "fps": 60.0019835366458,
+          "lowQuality": false
+        },
+        "state": "playing",
+        "elapsed": 15.550000000000352,
+        "folders": 0
+      },
+      "memory": [
+        {
+          "at": 0.002,
+          "used": 3789660,
+          "total": 7987200,
+          "nodes": 323,
+          "listeners": 143
+        },
+        {
+          "at": 5.002,
+          "used": 5262488,
+          "total": 8773632,
+          "nodes": 326,
+          "listeners": 262
+        },
+        {
+          "at": 14.007,
+          "used": 4284504,
+          "total": 5627904,
+          "nodes": 326,
+          "listeners": 479
+        }
+      ],
+      "postGC": {
+        "usedSize": 2942388,
+        "totalSize": 4055040,
+        "embedderHeapUsedSize": 1136264,
+        "backingStorageSize": 304491
+      }
+    }
+  ],
+  "log": []
+}

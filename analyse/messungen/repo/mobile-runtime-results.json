@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-07T15:17:48.173Z",
+  "checks": [
+    "wider camera reveals 96 additional world pixels behind Hans",
+    "480/576 width: real enemy motion, activation, health and score are identical at the same world position",
+    "enemy activation boundary remains the original world-position window",
+    "automatic cart event warns and spawns through the real spawner",
+    "480/576 width: cart warning timing, spawn position and motion are identical",
+    "cart automatic spawn uses the original world-position reference",
+    "pause releases any screen wake lock",
+    "active mobile play acquires one screen wake lock (API stub)",
+    "manual pause releases the screen wake lock",
+    "portrait rotation releases the screen wake lock",
+    "returning to landscape reacquires the screen wake lock",
+    "background visibility event pauses gameplay and releases the screen wake lock",
+    "returning from background retains pause and does not acquire a screen wake lock",
+    "explicit resume after background reacquires the screen wake lock",
+    "returning to the title releases the screen wake lock",
+    "unsupported Wake Lock API leaves play and pause usable",
+    "unsupported Fullscreen API shows Home Screen installation hint",
+    "fullscreen button routes entry and exit through Fullscreen API (stub)",
+    "no browser console errors in focused runtime checks"
+  ],
+  "enemies": [
+    {
+      "camera": 2330,
+      "logicCamera": 2330,
+      "score": 0,
+      "hearts": 5,
+      "enemies": [
+        {
+          "x": 2231,
+          "y": 216,
+          "timer": -1.394717674685353e-15,
+          "gone": false,
+          "cry": false
+        },
+        {
+          "x": 2229,
+          "y": 216,
+          "timer": 1.35,
+          "gone": false,
+          "cry": false
+        },
+        {
+          "x": 2909,
+          "y": 216,
+          "timer": 0.7000000000000015,
+          "gone": false,
+          "cry": false
+        },
+        {
+          "x": 2911,
+          "y": 216,
+          "timer": 2.05,
+          "gone": false,
+          "cry": false
+        }
+      ]
+    },
+    {
+      "camera": 2234,
+      "logicCamera": 2330,
+      "score": 0,
+      "hearts": 5,
+      "enemies": [
+        {
+          "x": 2231,
+          "y": 216,
+          "timer": -1.394717674685353e-15,
+          "gone": false,
+          "cry": false
+        },
+        {
+          "x": 2229,
+          "y": 216,
+          "timer": 1.35,
+          "gone": false,
+          "cry": false
+        },
+        {
+          "x": 2909,
+          "y": 216,
+          "timer": 0.7000000000000015,
+          "gone": false,
+          "cry": false
+        },
+        {
+          "x": 2911,
+          "y": 216,
+          "timer": 2.05,
+          "gone": false,
+          "cry": false
+        }
+      ]
+    }
+  ],
+  "carts": [
+    {
+      "logicCamera": 730,
+      "spawnedAt": {
+        "tick": 77,
+        "x": 1220.9666666666667
+      },
+      "warnings": [],
+      "carts": [
+        {
+          "x": 1177.566666666668,
+          "y": 224,
+          "vx": -62,
+          "vy": 0,
+          "gone": false
+        }
+      ],
+      "scheduled": 1
+    },
+    {
+      "logicCamera": 730,
+      "spawnedAt": {
+        "tick": 77,
+        "x": 1220.9666666666667
+      },
+      "warnings": [],
+      "carts": [
+        {
+          "x": 1177.566666666668,
+          "y": 224,
+          "vx": -62,
+          "vy": 0,
+          "gone": false
+        }
+      ],
+      "scheduled": 1
+    }
+  ],
+  "wakeLockApi": "stubbed; no physical device assertion",
+  "fullscreen": {
+    "fallback": true,
+    "entries": 1,
+    "exits": 1
+  },
+  "errors": []
+}

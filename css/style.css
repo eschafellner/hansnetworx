@@ -84,3 +84,13 @@ noscript { position:absolute;background:var(--ink);padding:20px; }
 #touch-vibration:checked { background:var(--orange); }
 #touch-vibration:checked:after { content:'×';display:block;text-align:center;line-height:42px;font:bold 36px monospace;color:var(--ink); }
 #mobile-pause-settings input:focus-visible,#mobile-pause-settings select:focus-visible { outline:2px solid var(--orange);outline-offset:1px; }
+
+/* Visible keyboard focus for the canvas and HTML menu buttons. */
+#game:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
+#mobile-menu button:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+/* The active stick sector is shown as an arrow in the thumb. */
+#virtual-stick::after { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--cream);font-size:20px;font-weight:bold;pointer-events:none;content:''; }
+#virtual-stick[data-sector="up"]::after { content:'↑'; }
+#virtual-stick[data-sector="down"]::after { content:'↓'; }
+#virtual-stick[data-sector="left"]::after { content:'←'; }
+#virtual-stick[data-sector="right"]::after { content:'→'; }

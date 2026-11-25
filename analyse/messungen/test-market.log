@@ -1,0 +1,15 @@
+OK  Kassier needs ten distinct hits, respects immunity and keeps a fixed ten-hit bar
+OK  The first volley is announced, and phase two throws two distinct simultaneous arcs more often
+OK  A reflected folder immediately loses danger and can damage the Kassier
+OK  A folder costs one heart, respects immunity and disappears on the floor
+OK  A Kassier defeated in the air becomes harmless immediately, clears folders, lands and flees
+OK  Position-triggered carts give a full visible and audible warning before appearing
+OK  Time triggers and spaced rows warn separately and fire each cart exactly once
+OK  Carts cannot be whipped away; contact costs one heart and respects immunity
+OK  Carts follow shelf gravity, and old checkpoint events cannot ambush a retry
+OK  The boss arena cancels pending carts and warnings, and pause freezes scheduling
+OK  An upper cart is canceled when no matching shelf supports its spawn
+OK  A full ground jump stays safely below the market upper cart lane
+OK  Level three supplies one menu, two checkpoints, six switches and an intact Kassier arena
+OK  The Kassier complaint stays readable throughout its approach range
+14/14 market regressions passed.

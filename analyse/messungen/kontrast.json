@@ -1,0 +1,55 @@
+{
+  "contrast": [
+    {
+      "a": "ink",
+      "b": "cream",
+      "hexA": "#2b2420",
+      "hexB": "#f6efdf",
+      "ratio": 13.322456093753525
+    },
+    {
+      "a": "ink",
+      "b": "orange",
+      "hexA": "#2b2420",
+      "hexB": "#f8ab2d",
+      "ratio": 7.888760409132421
+    },
+    {
+      "a": "orangeDark",
+      "b": "cream",
+      "hexA": "#b8731a",
+      "hexB": "#f6efdf",
+      "ratio": 3.329660284033529
+    },
+    {
+      "a": "ink",
+      "b": "woodLight",
+      "hexA": "#2b2420",
+      "hexB": "#b57c4f",
+      "ratio": 4.332148733848429
+    },
+    {
+      "a": "red",
+      "b": "wood",
+      "hexA": "#c4412c",
+      "hexB": "#8a5a38",
+      "ratio": 1.1498283434570435
+    },
+    {
+      "a": "red",
+      "b": "grass",
+      "hexA": "#c4412c",
+      "hexB": "#5e9a3b",
+      "ratio": 1.4883731534281008
+    },
+    {
+      "a": "red",
+      "b": "ink",
+      "hexA": "#c4412c",
+      "hexB": "#2b2420",
+      "ratio": 3.0086225286316046
+    }
+  ],
+  "method": "Relative sRGB-Leuchtdichte und visuelle Graustufenprobe in Chromium. Graustufen prüfen Farbabhaengigkeit.",
+  "log": []
+}

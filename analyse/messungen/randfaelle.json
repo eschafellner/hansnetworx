@@ -1,0 +1,102 @@
+{
+  "browser": "153.0.8010.12",
+  "checks": {
+    "667×375": {
+      "warning": {
+        "left": 550.171875,
+        "top": 276.38888888888886,
+        "right": 666.8385416666666,
+        "bottom": 309.72222222222223
+      },
+      "jump": {
+        "x": 559,
+        "y": 261,
+        "width": 94,
+        "height": 84,
+        "top": 261,
+        "right": 653,
+        "bottom": 345,
+        "left": 559
+      },
+      "bossHUD": {
+        "left": 177.94965277777777,
+        "top": 95.83333333333333,
+        "right": 489.06076388888886,
+        "bottom": 122.22222222222221
+      },
+      "toastScale": 2,
+      "toastY": 48,
+      "boss": {
+        "text": "Der Kassier: Zu teuer! Mappen zurückschlagen.",
+        "lines": [
+          "Der Kassier: Zu teuer! Mappen",
+          "zurückschlagen."
+        ],
+        "toastY": 48,
+        "toastBottom": 92,
+        "bossHP": 10
+      },
+      "warningJumpOverlap": {
+        "w": 94,
+        "h": 33.33333333333337
+      }
+    },
+    "932×430": {
+      "warning": {
+        "left": 790.8836805555555,
+        "top": 316.9259259259259,
+        "right": 924.6614583333333,
+        "bottom": 355.14814814814815
+      },
+      "jump": {
+        "x": 824,
+        "y": 316,
+        "width": 94,
+        "height": 84,
+        "top": 316,
+        "right": 918,
+        "bottom": 400,
+        "left": 824
+      },
+      "bossHUD": {
+        "left": 287.6244212962963,
+        "top": 109.88888888888889,
+        "right": 644.3651620370371,
+        "bottom": 140.14814814814815
+      },
+      "toastScale": 2,
+      "toastY": 42,
+      "boss": {
+        "text": "Der Kassier: Zu teuer! Mappen zurückschlagen.",
+        "lines": [
+          "Der Kassier: Zu teuer! Mappen zurückschlagen."
+        ],
+        "toastY": 42,
+        "toastBottom": 68,
+        "bossHP": 10
+      },
+      "warningJumpOverlap": {
+        "w": 94,
+        "h": 38.22222222222223
+      }
+    },
+    "hosting": {
+      "titleA": "Hans-networX – Der Obmann hat Dienst",
+      "scopeA": "http://127.0.0.1:42851/verein/a/",
+      "offlineA": true,
+      "contactTitleWithWorker": "Hans-networX – Der Obmann hat Dienst",
+      "contactTitleViaFetch": "<title>Vereinskontakt</title>Kontakt",
+      "cachesAfterB": [
+        "hans-networx-audit-v2"
+      ],
+      "aAfterBOffline": "page.goto: net::ERR_FAILED at <LOKAL>/a/\nCall log:\n\u001b[2m  - navigating to \"<LOKAL>/a/\", waiting until \"load\"\u001b[22m\n"
+    }
+  },
+  "log": [
+    {
+      "label": "Vereinspfad A",
+      "type": "requestfailed",
+      "text": "http://127.0.0.1:42851/verein/a/ net::ERR_FAILED"
+    }
+  ]
+}

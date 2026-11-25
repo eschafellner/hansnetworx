@@ -68,25 +68,35 @@
     else ctx.fillRect(tx+(tip.x<prev.x?-2:2),ty-1,1,2);
   }
   H.Hans=class {
-    constructor(x,y) { Object.assign(this,{x,y,w:16,h:24,vx:0,vy:0,facing:1,grounded:false,hearts:5,jumps:0,coyote:0,buffer:0,invulnerable:0,attackTime:0,cooldown:0,attackId:0,attackFacing:null,upAttack:false,crouch:false,squash:0}); }
+    constructor(x,y,hearts=5) { Object.assign(this,{x,y,w:16,h:24,vx:0,vy:0,facing:1,grounded:false,hearts,maxHearts:hearts,slide:0,slideCooldown:0,idleTime:0,tangled:false,jumps:0,coyote:0,buffer:0,invulnerable:0,attackTime:0,cooldown:0,attackId:0,attackFacing:null,upAttack:false,crouch:false,squash:0}); }
     update(dt,game) {
       const I=H.Input,P=H.Physics;
       this.invulnerable=Math.max(0,this.invulnerable-dt);this.cooldown=Math.max(0,this.cooldown-dt);this.attackTime=Math.max(0,this.attackTime-dt);this.squash=Math.max(0,this.squash-dt);
       this.coyote=this.grounded?.10:Math.max(0,this.coyote-dt);
       if(this.grounded) this.jumps=0;
       this.buffer=I.pressed('jump')?.1:Math.max(0,this.buffer-dt);
-      this.crouch=I.held('down')&&this.grounded;
-      const dir=(I.held('right')?1:0)-(I.held('left')?1:0);
-      const desired=dir*P.SPEED*(this.crouch?.4:1);
-      this.vx+=(desired-this.vx)*Math.min(1,dt*18);
-      if(dir) this.facing=dir;
-      if(this.buffer>0&&(this.coyote>0||this.jumps<2)) {
+      const frozen=!!game.cutscene;
+      const held=a=>!frozen&&I.held(a);
+      const dir=(held('right')?1:0)-(held('left')?1:0);
+      this.slideCooldown=Math.max(0,this.slideCooldown-dt);
+      // Slide: pressing down while running fast keeps the momentum low to the ground.
+      if(!frozen&&I.pressed('down')&&this.grounded&&Math.abs(this.vx)>95&&this.slideCooldown<=0){this.slide=.38;this.slideCooldown=.7;this.facing=this.vx>0?1:-1;game.dust(this.x+8,this.y+24,6);H.Audio.sfx('land');}
+      if(this.slide>0){this.slide=this.grounded?Math.max(0,this.slide-dt):0;}
+      this.crouch=(held('down')||this.slide>0)&&this.grounded;
+      // Tangled cables on the floor slow Hans down but never hurt.
+      this.tangled=!!(game.level&&game.level.hazards&&game.level.hazards.some(z=>this.grounded&&this.x+this.w>z.x&&this.x<z.x+z.w&&Math.abs(this.y+this.h-z.y-z.h)<6));
+      const desired=this.slide>0?this.facing*175:dir*P.SPEED*(this.crouch?.4:1)*(this.tangled?.5:1);
+      this.vx+=(desired-this.vx)*Math.min(1,dt*(this.slide>0?30:18));
+      if(dir&&this.slide<=0) this.facing=dir;
+      this.idleTime=this.grounded&&!dir&&Math.abs(this.vx)<5&&this.attackTime<=0&&!frozen?this.idleTime+dt:0;
+      if(frozen)this.buffer=0;
+      if(this.buffer>0&&(this.coyote>0||this.jumps<2)) {this.slide=0;
         const second=this.coyote<=0&&this.jumps>0;
         if(!this.grounded&&this.coyote<=0&&this.jumps===0) this.jumps=1;
         if(this.jumps<2) {this.vy=-P.JUMP;this.jumps++;this.coyote=0;this.grounded=false;this.buffer=0;this.squash=.09;H.Audio.sfx(second?'doubleJump':'jump');if(H.Mobile)H.Mobile.haptic('jump');game.dust(this.x+8,this.y+24,4);}
       }
       if(!I.held('jump')&&!I.held('up')&&this.vy< -115) this.vy+=1600*dt;
-      if(I.pressed('attack')&&this.cooldown<=0) {
+      if(!frozen&&I.pressed('attack')&&this.cooldown<=0) {
         this.attackTime=SWING_DURATION;this.cooldown=.35;this.attackId++;this.attackFacing=this.facing;this.upAttack=I.held('up');H.Audio.sfx('whip');if(H.Mobile)H.Mobile.haptic('attack');
       }
       const landed=this.grounded;
@@ -100,9 +110,13 @@
       const facing=this.attackFacing??this.facing;
       return this.upAttack?{x:this.x-5,y:this.y-26,w:26,h:34}:{x:this.x+(facing>0?10:-23),y:this.y+3,w:29,h:19};
     }
-    hurt(game,fall=false) {
+    // Body for damage checks: crouching or sliding lets things pass overhead.
+    hurtBox() {return this.crouch?{x:this.x,y:this.y+10,w:16,h:14}:this;}
+    hurt(game,fall=false,source=null) {
       if(this.invulnerable>0&&!fall) return;
-      this.hearts--;this.invulnerable=1.5;this.vx=-this.facing*150;this.vy=-140;game.shake=.16;H.Audio.sfx('hurt');if(H.Mobile)H.Mobile.haptic('damage');
+      // Knockback points away from what hit Hans, never back into an attacker.
+      const away=source&&Number.isFinite(source.x)?(this.x+8<source.x+(source.w||0)/2?-1:1):-this.facing;
+      this.hearts--;this.invulnerable=1.5;this.vx=away*150;this.vy=-140;this.slide=0;game.shake=.16;if(game.stats)game.stats.damage++;H.Audio.sfx('hurt');if(H.Mobile)H.Mobile.haptic('damage');
       if(fall) {this.x=game.checkpoint.x;this.y=game.checkpoint.y;this.vx=0;this.vy=0;}
       if(this.hearts<=0) game.gameOver();
     }
@@ -112,6 +126,12 @@
       const facing=this.attackTime>0?(this.attackFacing??this.facing):this.facing;
       H.Sprites.draw(ctx,'hans',Math.round(this.x),Math.round(this.y)+idle,{frame:Math.abs(this.vx)>15?Math.floor(time*10)%4:0,facing,crouch:this.crouch,squash:this.squash,stretch:this.vy< -160?.05:0,attacking:this.attackTime>0});
       if(this.attackTime>0) drawSwing(ctx,this);
+      // Idle: after a few quiet seconds the Obmann sighs and scratches his head.
+      if(this.idleTime>4){
+        const P=H.P,x=Math.round(this.x),y=Math.round(this.y),t=this.idleTime;
+        if(Math.floor(t*4)%2===0){ctx.fillStyle=P.orangeLight;ctx.fillRect(x+8+this.facing*2,y-1,3,3);}
+        if(t%6<2.4){const w=H.Sprites.width('Seufz...')+8;ctx.fillStyle=P.ink;ctx.fillRect(x+8-w/2-1,y-17,w+2,13);ctx.fillStyle=P.cream;ctx.fillRect(x+8-w/2,y-16,w,11);H.Sprites.text(ctx,'Seufz...',x+8,y-14,{color:P.ink,align:'center'});}
+      }
     }
   };
   H.Hans.ATTACK_DURATION=SWING_DURATION;

@@ -1,0 +1,56 @@
+Desktop {
+  frames: 11100,
+  seconds: 184.9926000000053,
+  fps: 60.00240009600212,
+  p50ms: 16.69999999999709,
+  p95ms: 16.70000000001164,
+  p99ms: 16.80000000000291,
+  over25ms: 0,
+  maxMs: 16.800000000017462,
+  game: { fps: 60.00198353664567, lowQuality: false },
+  state: 'playing',
+  elapsed: 186.51666666670724,
+  folders: 1
+}
+Desktop, 4× CPU {
+  frames: 842,
+  seconds: 14.03280000000009,
+  fps: 60.0022803717002,
+  p50ms: 16.699999999999818,
+  p95ms: 16.799999999999272,
+  p99ms: 16.800000000000182,
+  over25ms: 0,
+  maxMs: 16.80000000000109,
+  game: { fps: 59.99999999999996, lowQuality: false },
+  state: 'playing',
+  elapsed: 15.550000000000352,
+  folders: 0
+}
+667×375, DPR 3 {
+  frames: 840,
+  seconds: 13.999400000000085,
+  fps: 60.00257153877987,
+  p50ms: 16.699999999999818,
+  p95ms: 16.700000000000728,
+  p99ms: 16.80000000000109,
+  over25ms: 0,
+  maxMs: 16.80000000000109,
+  game: { fps: 60.00198353664576, lowQuality: false },
+  state: 'playing',
+  elapsed: 15.516666666667017,
+  folders: 0
+}
+667×375, DPR 3, 4× CPU {
+  frames: 841,
+  seconds: 14.01620000000009,
+  fps: 60.00199768838876,
+  p50ms: 16.69999999999891,
+  p95ms: 16.700000000000728,
+  p99ms: 16.80000000000109,
+  over25ms: 0,
+  maxMs: 16.80000000000109,
+  game: { fps: 60.0019835366458, lowQuality: false },
+  state: 'playing',
+  elapsed: 15.550000000000352,
+  folders: 0
+}

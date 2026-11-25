@@ -1,0 +1,1537 @@
+{
+  "browser": "153.0.8010.12",
+  "renders": [
+    {
+      "id": "UX-01",
+      "variant": "A",
+      "scene": "warnung",
+      "file": "png/UX-01-A-warnung-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-01",
+      "variant": "A",
+      "scene": "warnung",
+      "file": "png/UX-01-A-warnung-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-01",
+      "variant": "A",
+      "scene": "warnung",
+      "file": "png/UX-01-A-warnung-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-01",
+      "variant": "B",
+      "scene": "warnung",
+      "file": "png/UX-01-B-warnung-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-01",
+      "variant": "B",
+      "scene": "warnung",
+      "file": "png/UX-01-B-warnung-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-01",
+      "variant": "B",
+      "scene": "warnung",
+      "file": "png/UX-01-B-warnung-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "A",
+      "scene": "hochschlag",
+      "file": "png/UX-02-A-hochschlag-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "A",
+      "scene": "hochschlag",
+      "file": "png/UX-02-A-hochschlag-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "A",
+      "scene": "hochschlag",
+      "file": "png/UX-02-A-hochschlag-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "A",
+      "scene": "ducken",
+      "file": "png/UX-02-A-ducken-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "A",
+      "scene": "ducken",
+      "file": "png/UX-02-A-ducken-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "A",
+      "scene": "ducken",
+      "file": "png/UX-02-A-ducken-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "B",
+      "scene": "hochschlag",
+      "file": "png/UX-02-B-hochschlag-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "B",
+      "scene": "hochschlag",
+      "file": "png/UX-02-B-hochschlag-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "B",
+      "scene": "hochschlag",
+      "file": "png/UX-02-B-hochschlag-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "B",
+      "scene": "ducken",
+      "file": "png/UX-02-B-ducken-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "B",
+      "scene": "ducken",
+      "file": "png/UX-02-B-ducken-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-02",
+      "variant": "B",
+      "scene": "ducken",
+      "file": "png/UX-02-B-ducken-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "A",
+      "scene": "titel",
+      "file": "png/UX-03-A-titel-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "A",
+      "scene": "titel",
+      "file": "png/UX-03-A-titel-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "A",
+      "scene": "titel",
+      "file": "png/UX-03-A-titel-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "A",
+      "scene": "pause",
+      "file": "png/UX-03-A-pause-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "A",
+      "scene": "pause",
+      "file": "png/UX-03-A-pause-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "A",
+      "scene": "pause",
+      "file": "png/UX-03-A-pause-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "B",
+      "scene": "titel",
+      "file": "png/UX-03-B-titel-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "B",
+      "scene": "titel",
+      "file": "png/UX-03-B-titel-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "B",
+      "scene": "titel",
+      "file": "png/UX-03-B-titel-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "B",
+      "scene": "pause",
+      "file": "png/UX-03-B-pause-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "B",
+      "scene": "pause",
+      "file": "png/UX-03-B-pause-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UX-03",
+      "variant": "B",
+      "scene": "pause",
+      "file": "png/UX-03-B-pause-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "A",
+      "scene": "kassier",
+      "file": "png/BAL-01-A-kassier-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "A",
+      "scene": "kassier",
+      "file": "png/BAL-01-A-kassier-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "A",
+      "scene": "kassier",
+      "file": "png/BAL-01-A-kassier-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "A",
+      "scene": "oberfan",
+      "file": "png/BAL-01-A-oberfan-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "A",
+      "scene": "oberfan",
+      "file": "png/BAL-01-A-oberfan-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "A",
+      "scene": "oberfan",
+      "file": "png/BAL-01-A-oberfan-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "B",
+      "scene": "kassier",
+      "file": "png/BAL-01-B-kassier-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "B",
+      "scene": "kassier",
+      "file": "png/BAL-01-B-kassier-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "B",
+      "scene": "kassier",
+      "file": "png/BAL-01-B-kassier-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "B",
+      "scene": "oberfan",
+      "file": "png/BAL-01-B-oberfan-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "B",
+      "scene": "oberfan",
+      "file": "png/BAL-01-B-oberfan-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "BAL-01",
+      "variant": "B",
+      "scene": "oberfan",
+      "file": "png/BAL-01-B-oberfan-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "LD-01",
+      "variant": "A",
+      "scene": "route",
+      "file": "png/LD-01-A-route-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "LD-01",
+      "variant": "A",
+      "scene": "sportplatz",
+      "file": "png/LD-01-A-sportplatz-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "LD-01",
+      "variant": "A",
+      "scene": "regalgang",
+      "file": "png/LD-01-A-regalgang-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "LD-01",
+      "variant": "B",
+      "scene": "route",
+      "file": "png/LD-01-B-route-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "LD-01",
+      "variant": "B",
+      "scene": "sportplatz",
+      "file": "png/LD-01-B-sportplatz-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "LD-01",
+      "variant": "B",
+      "scene": "regalgang",
+      "file": "png/LD-01-B-regalgang-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "ART-01",
+      "variant": "A",
+      "scene": "markt",
+      "file": "png/ART-01-A-markt-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "ART-01",
+      "variant": "B",
+      "scene": "markt",
+      "file": "png/ART-01-B-markt-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "TXT-01",
+      "variant": "A",
+      "scene": "blase",
+      "file": "png/TXT-01-A-blase-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "TXT-01",
+      "variant": "A",
+      "scene": "schild",
+      "file": "png/TXT-01-A-schild-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "TXT-01",
+      "variant": "B",
+      "scene": "blase",
+      "file": "png/TXT-01-B-blase-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "TXT-01",
+      "variant": "B",
+      "scene": "schild",
+      "file": "png/TXT-01-B-schild-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "A",
+      "scene": "bewegung",
+      "file": "png/A11Y-01-A-bewegung-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "A",
+      "scene": "bewegung",
+      "file": "png/A11Y-01-A-bewegung-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "A",
+      "scene": "bewegung",
+      "file": "png/A11Y-01-A-bewegung-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "A",
+      "scene": "treffer",
+      "file": "png/A11Y-01-A-treffer-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "A",
+      "scene": "treffer",
+      "file": "png/A11Y-01-A-treffer-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "A",
+      "scene": "treffer",
+      "file": "png/A11Y-01-A-treffer-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "B",
+      "scene": "bewegung",
+      "file": "png/A11Y-01-B-bewegung-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "B",
+      "scene": "bewegung",
+      "file": "png/A11Y-01-B-bewegung-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "B",
+      "scene": "bewegung",
+      "file": "png/A11Y-01-B-bewegung-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "B",
+      "scene": "treffer",
+      "file": "png/A11Y-01-B-treffer-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "B",
+      "scene": "treffer",
+      "file": "png/A11Y-01-B-treffer-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "A11Y-01",
+      "variant": "B",
+      "scene": "treffer",
+      "file": "png/A11Y-01-B-treffer-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "AUD-01",
+      "variant": "A",
+      "scene": "ton",
+      "file": "png/AUD-01-A-ton-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "AUD-01",
+      "variant": "A",
+      "scene": "ton",
+      "file": "png/AUD-01-A-ton-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "AUD-01",
+      "variant": "A",
+      "scene": "ton",
+      "file": "png/AUD-01-A-ton-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "AUD-01",
+      "variant": "B",
+      "scene": "ton",
+      "file": "png/AUD-01-B-ton-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "AUD-01",
+      "variant": "B",
+      "scene": "ton",
+      "file": "png/AUD-01-B-ton-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "AUD-01",
+      "variant": "B",
+      "scene": "ton",
+      "file": "png/AUD-01-B-ton-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "levelende",
+      "file": "png/UI-04-A-levelende-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "levelende",
+      "file": "png/UI-04-A-levelende-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "levelende",
+      "file": "png/UI-04-A-levelende-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "spiel-vorbei",
+      "file": "png/UI-04-A-spiel-vorbei-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "spiel-vorbei",
+      "file": "png/UI-04-A-spiel-vorbei-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "spiel-vorbei",
+      "file": "png/UI-04-A-spiel-vorbei-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "finale",
+      "file": "png/UI-04-A-finale-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "finale",
+      "file": "png/UI-04-A-finale-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "A",
+      "scene": "finale",
+      "file": "png/UI-04-A-finale-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "levelende",
+      "file": "png/UI-04-B-levelende-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "levelende",
+      "file": "png/UI-04-B-levelende-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "levelende",
+      "file": "png/UI-04-B-levelende-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "spiel-vorbei",
+      "file": "png/UI-04-B-spiel-vorbei-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "spiel-vorbei",
+      "file": "png/UI-04-B-spiel-vorbei-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "spiel-vorbei",
+      "file": "png/UI-04-B-spiel-vorbei-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "finale",
+      "file": "png/UI-04-B-finale-960x540.png",
+      "width": 960,
+      "height": 540,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        960,
+        540
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "finale",
+      "file": "png/UI-04-B-finale-667x375.png",
+      "width": 667,
+      "height": 375,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    },
+    {
+      "id": "UI-04",
+      "variant": "B",
+      "scene": "finale",
+      "file": "png/UI-04-B-finale-932x430.png",
+      "width": 932,
+      "height": 430,
+      "logical": [
+        480,
+        270
+      ],
+      "rendered": [
+        480,
+        270
+      ],
+      "outsidePalette": []
+    }
+  ],
+  "log": [],
+  "paletteColors": 19
+}

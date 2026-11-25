@@ -1,0 +1,140 @@
+OK iphone-se title: no page overflow or scrolling
+OK iphone-se title: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-se: title has touch instruction
+OK iphone-se: audio context is not created before a title gesture
+OK iphone-se: first title tap unlocks audio at lower mobile music volume
+OK iphone-se: bounded logical canvas resolution
+OK iphone-se playing: no page overflow or scrolling
+OK iphone-se playing: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-se: floating stick + jump + whip work simultaneously
+OK iphone-se: pointer release clears held input
+OK iphone-se: jump and whip request short haptics (API stub)
+OK iphone-se: double tap gives double jump
+OK iphone-se: downward stick crouches
+OK iphone-se: upward stick + whip strikes up without jumping
+OK iphone-se: damage requests haptic feedback (API stub)
+OK iphone-se: portrait freezes simulation
+OK iphone-se: portrait rotate notice visible
+OK iphone-se portrait: no page overflow or scrolling
+OK iphone-se portrait: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-se: landscape resumes orientation pause
+OK iphone-se: first-pause title preserved
+OK iphone-se pause: no page overflow or scrolling
+OK iphone-se pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-se portrait pause: no page overflow or scrolling
+OK iphone-se portrait pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-se: portrait pause menu remains readable
+OK iphone-se: background visibility event pauses and stays paused on return
+OK iphone-se: background event suspends audio context
+OK iphone-pro-max title: no page overflow or scrolling
+OK iphone-pro-max title: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-pro-max: title has touch instruction
+OK iphone-pro-max: audio context is not created before a title gesture
+OK iphone-pro-max: first title tap unlocks audio at lower mobile music volume
+OK iphone-pro-max: bounded logical canvas resolution
+OK iphone-pro-max playing: no page overflow or scrolling
+OK iphone-pro-max playing: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-pro-max: floating stick + jump + whip work simultaneously
+OK iphone-pro-max: pointer release clears held input
+OK iphone-pro-max: jump and whip request short haptics (API stub)
+OK iphone-pro-max: double tap gives double jump
+OK iphone-pro-max: downward stick crouches
+OK iphone-pro-max: upward stick + whip strikes up without jumping
+OK iphone-pro-max: damage requests haptic feedback (API stub)
+OK iphone-pro-max: portrait freezes simulation
+OK iphone-pro-max: portrait rotate notice visible
+OK iphone-pro-max portrait: no page overflow or scrolling
+OK iphone-pro-max portrait: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-pro-max: landscape resumes orientation pause
+OK iphone-pro-max: first-pause title preserved
+OK iphone-pro-max pause: no page overflow or scrolling
+OK iphone-pro-max pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-pro-max portrait pause: no page overflow or scrolling
+OK iphone-pro-max portrait pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK iphone-pro-max: portrait pause menu remains readable
+OK iphone-pro-max: background visibility event pauses and stays paused on return
+OK iphone-pro-max: background event suspends audio context
+OK pixel-7 title: no page overflow or scrolling
+OK pixel-7 title: every visible control is at least 48×48 CSS px and inside viewport []
+OK pixel-7: title has touch instruction
+OK pixel-7: audio context is not created before a title gesture
+OK pixel-7: first title tap unlocks audio at lower mobile music volume
+OK pixel-7: bounded logical canvas resolution
+OK pixel-7 playing: no page overflow or scrolling
+OK pixel-7 playing: every visible control is at least 48×48 CSS px and inside viewport []
+OK pixel-7: floating stick + jump + whip work simultaneously
+OK pixel-7: pointer release clears held input
+OK pixel-7: jump and whip request short haptics (API stub)
+OK pixel-7: double tap gives double jump
+OK pixel-7: downward stick crouches
+OK pixel-7: upward stick + whip strikes up without jumping
+OK pixel-7: damage requests haptic feedback (API stub)
+OK pixel-7: portrait freezes simulation
+OK pixel-7: portrait rotate notice visible
+OK pixel-7 portrait: no page overflow or scrolling
+OK pixel-7 portrait: every visible control is at least 48×48 CSS px and inside viewport []
+OK pixel-7: landscape resumes orientation pause
+OK pixel-7: first-pause title preserved
+OK pixel-7 pause: no page overflow or scrolling
+OK pixel-7 pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK pixel-7 portrait pause: no page overflow or scrolling
+OK pixel-7 portrait pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK pixel-7: portrait pause menu remains readable
+OK pixel-7: background visibility event pauses and stays paused on return
+OK pixel-7: background event suspends audio context
+OK tablet title: no page overflow or scrolling
+OK tablet title: every visible control is at least 48×48 CSS px and inside viewport []
+OK tablet: title has touch instruction
+OK tablet: audio context is not created before a title gesture
+OK tablet: first title tap unlocks audio at lower mobile music volume
+OK tablet: bounded logical canvas resolution
+OK tablet playing: no page overflow or scrolling
+OK tablet playing: every visible control is at least 48×48 CSS px and inside viewport []
+OK tablet: floating stick + jump + whip work simultaneously
+OK tablet: pointer release clears held input
+OK tablet: jump and whip request short haptics (API stub)
+OK tablet: double tap gives double jump
+OK tablet: downward stick crouches
+OK tablet: upward stick + whip strikes up without jumping
+OK tablet: damage requests haptic feedback (API stub)
+OK tablet: portrait freezes simulation
+OK tablet: portrait rotate notice visible
+OK tablet portrait: no page overflow or scrolling
+OK tablet portrait: every visible control is at least 48×48 CSS px and inside viewport []
+OK tablet: landscape resumes orientation pause
+OK tablet: first-pause title preserved
+OK tablet pause: no page overflow or scrolling
+OK tablet pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK tablet portrait pause: no page overflow or scrolling
+OK tablet portrait pause: every visible control is at least 48×48 CSS px and inside viewport []
+OK tablet: portrait pause menu remains readable
+OK tablet: background visibility event pauses and stays paused on return
+OK tablet: background event suspends audio context
+OK touch controls menu contains the movement/action graphic
+OK controls menu: no page overflow or scrolling
+OK controls menu: every visible control is at least 48×48 CSS px and inside viewport []
+OK pause is not triggered by a cancelled/dragged contact
+OK mirrored large D-pad: no page overflow or scrolling
+OK mirrored large D-pad: every visible control is at least 48×48 CSS px and inside viewport []
+OK pause settings apply: handedness, D-pad, size, opacity, vibration
+OK all touch preferences persist after reload
+OK level 1: mirrored D-pad multitouch remains playable
+OK level 2: mirrored D-pad multitouch remains playable
+OK level 3: mirrored D-pad multitouch remains playable
+OK Game Over retry is touch operable
+OK both level summaries and the final new-round menu are touch operable
+OK hybrid: keyboard hides touch controls
+OK hybrid: next touch restores controls
+OK mobile boss complaint is available during the unchanged cashier encounter
+OK versioned PWA cache installed
+OK PWA starts with all three levels after offline reload
+OK offline file:// startup and desktop logical resolution preserved
+OK storage-denied browser remains playable
+OK fixed 60 Hz logic remains independent of 30 Hz rendering (600 ticks in 10s)
+OK sustained sub-50 FPS rendering automatically lowers visual quality
+OK fixed 60 Hz logic remains independent of 60 Hz rendering (599 ticks in 10s)
+OK fixed 60 Hz logic remains independent of 90 Hz rendering (599 ticks in 10s)
+OK fixed 60 Hz logic remains independent of 120 Hz rendering (600 ticks in 10s)
+OK 4× CPU throttle simulation + render work averages below 16.67 ms (0.63 ms)
+OK 4× CPU throttle real rAF stays above 50 FPS (60.2 FPS)
+OK no browser console errors or uncaught exceptions: 

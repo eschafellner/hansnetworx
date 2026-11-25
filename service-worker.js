@@ -3,11 +3,11 @@
  * Paths are relative, so installation in a subdirectory works too. */
 'use strict';
 const CACHE_PREFIX = 'hans-networx-';
-const CACHE_VERSION = 'mobile-v1';
+const CACHE_VERSION = 'features-v3';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
-  './assets/manifest.js', './js/palette.js', './js/sprites.js', './js/input.js',
+  './assets/manifest.js', './js/palette.js', './js/progress.js', './js/sprites.js', './js/input.js',
   './js/mobile.js', './js/audio.js', './js/physics.js', './js/main.js', './js/pwa.js',
   './js/entities/hans.js', './js/entities/enemies.js', './js/entities/boss.js',
   './js/entities/cashier.js', './js/entities/carts.js', './js/entities/items.js',
@@ -33,17 +33,21 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+// Only the game's own folder is handled; anything else on a shared club website
+// (other pages, uploads) is neither intercepted nor stored in this cache.
+const SCOPE_URL = new URL('./', self.location.href).href;
+const SHELL_URLS = new Set(SHELL.map(url => new URL(url, self.location.href).href));
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  if (request.method !== 'GET' || !request.url.startsWith(SCOPE_URL)) return;
+  const url = new URL(request.url); url.search = ''; url.hash = '';
+  if (request.mode !== 'navigate' && !SHELL_URLS.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     // Serve an internally consistent game version until a new worker is installed.
     const cached = await cache.match(request, {ignoreSearch:true});
     if (cached) return cached;
     if (request.mode === 'navigate') return cache.match(INDEX_URL);
-    const response = await fetch(request);
-    if (response.ok && response.type === 'basic') await cache.put(request, response.clone());
-    return response;
+    return fetch(request);
   })());
 });

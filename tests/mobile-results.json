@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-03T20:59:18.073Z",
+  "date": "2026-11-25T20:31:57.107Z",
   "runner": "Playwright / Chromium",
   "scope": "Chromium device emulation only; no physical iOS/Android devices. Visibility event is dispatched by the test; no real phone-call interruption. Haptic calls are checked with a navigator.vibrate stub, not physical vibration. Audio-context lifecycle is checked, not speaker output.",
   "checks": [
@@ -140,8 +140,8 @@
     "fixed 60 Hz logic remains independent of 60 Hz rendering (599 ticks in 10s)",
     "fixed 60 Hz logic remains independent of 90 Hz rendering (599 ticks in 10s)",
     "fixed 60 Hz logic remains independent of 120 Hz rendering (600 ticks in 10s)",
-    "4× CPU throttle simulation + render work averages below 16.67 ms (0.63 ms)",
-    "4× CPU throttle real rAF stays above 50 FPS (60.1 FPS)",
+    "4× CPU throttle simulation + render work averages below 16.67 ms (0.90 ms)",
+    "4× CPU throttle real rAF stays above 50 FPS (60.2 FPS)",
     "no browser console errors or uncaught exceptions: "
   ],
   "devices": [
@@ -247,12 +247,12 @@
   "performance": {
     "cpuSlowdown": 4,
     "scene": "Level 3, x=6050, 915×412 CSS px",
-    "durationMs": 5010.700000000186,
-    "frames": 301,
-    "fps": 60.071447103196924,
-    "p95FrameMs": 16.700000000000728,
+    "durationMs": 5014.299999999627,
+    "frames": 302,
+    "fps": 60.227748638897246,
+    "p95FrameMs": 16.799999999999727,
     "lowQuality": false,
-    "averageSimulationAndRenderMs": 0.6294444444434096
+    "averageSimulationAndRenderMs": 0.9038888888899237
   },
   "errors": []
 }

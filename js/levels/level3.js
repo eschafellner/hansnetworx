@@ -31,8 +31,10 @@
     {id:'market-switch-3',kind:'switch',x:5480,y:126},
     {id:'market-switch-4',kind:'switch',x:7656,y:142},
     {id:'market-switch-5',kind:'switch',x:8592,y:126},
-    {id:'market-switch-6',kind:'switch',x:9656,y:142}
+    {id:'market-switch-6',kind:'switch',x:9656,y:142},
+    {id:'market-secret',kind:'secret',x:7966,y:134}
   ];
+  [3200,6500].forEach(x=>enemies.push({x,y:216,kind:'thrower',left:x,right:x}));
   [310,760,1650,1900,2850,3120,3650,3900,5120,5550,5840,6330,7000,7460,7840,8270,8700,9180,9700,10340,10840].forEach((x,i)=>items.push({id:'market-beer-'+i,kind:'beer',x,y:222}));
   [1620,3160,3960,5600,7040,8120,10000,11040].forEach((x,i)=>items.push({id:'market-pizza-'+i,kind:'pizza',x,y:222}));
   const decorations=[
@@ -40,6 +42,8 @@
     {id:'cart-intro',type:'priceSign',x:790,y:122,w:204,h:42,text:'Achtung, Einkaufswagen!\nRattern? Dann springen.'},
     {id:'cart-row-hint',type:'priceSign',x:4010,y:112,w:204,h:42,text:'Wagen kommen in Reihen.\nLanden, dann neu springen.'},
     {id:'cart-lanes-hint',type:'priceSign',x:6990,y:104,w:210,h:42,text:'Boden und Regalgang!\nAuf die Warnhöhe achten.'},
+    {id:'market-stage-2',type:'priceSign',x:5300,y:96,w:170,h:34,text:'Etappe 2\nWagenreihen'},
+    {id:'market-stage-3',type:'priceSign',x:8160,y:96,w:170,h:34,text:'Etappe 3\nBoden oder Regalgang?'},
     {id:'market-checkout-hint',type:'marketSign',x:10950,y:88,w:210,h:42,text:'Zur Kasse\nRechnungsabschluss bereit?'},
     {id:'market-checkout',type:'checkout',x:11670,y:208,w:216,h:32},
     {id:'market-exit',type:'marketSign',x:11710,y:80,w:208,h:38,text:'Lindorfy Gastro Großmarkt\nDanke für den Einkauf!'}
@@ -56,7 +60,8 @@
     id:3,theme:'market',name:'Lindorfy Gastro Großmarkt',shortName:'Gastro Großmarkt',music:'market',
     intro:'Noch kurz den Rechnungsabschluss holen.',width,height:270,
     spawn:{x:48,y:216},goal:{x:11880,y:216},platforms,enemies,items,decorations,
-    checkpoints:[{id:'market-patch-1',x:4000,y:212},{id:'market-patch-2',x:10500,y:212}],
+    checkpoints:[{id:'market-patch-1',x:4000,y:212},{id:'market-patch-mid',x:8100,y:212},{id:'market-patch-2',x:10500,y:212}],
+    hazards:[{x:5000,y:234,w:48,h:6},{x:10600,y:234,w:56,h:6}],
     easterEggs:[{id:'speisekarte',type:'menuBoard',x:6000,y:104,w:180,h:62,text:'Käsekrainer 2€\nKäsekrainer 1€\nKäsekrainer -ausverkauft-'}],
     complaints:['Die Preise!','Schon wieder ausverkauft!','Wo sind die Paletten?','Kein Wagen frei!','Wer hat das bestellt?','Nur noch Großpackungen!','Meine Kühlkette!'],
     cartSpawns:[

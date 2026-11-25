@@ -1,0 +1,3 @@
+browser-smoke 0
+mobile-smoke 0
+test-mobile-runtime 0

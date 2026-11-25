@@ -1,0 +1,4 @@
+[
+  { entry: 'mockups/index.html', count: 57, failed: [] },
+  { entry: 'screenshots/index.html', count: 130, failed: [] }
+]

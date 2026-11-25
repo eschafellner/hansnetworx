@@ -9,7 +9,7 @@
       if(this.gone)return;
       this.vx=-this.speed;H.Physics.move(this,dt,g.platforms);
       if(this.x+this.w<(g.logicCamera??g.camera)-40||this.y>300||this.x+this.w<this.endX-100){this.gone=true;return;}
-      if(H.Physics.overlap(this,g.hans)&&g.hans.invulnerable<=0){g.hans.hurt(g);H.Audio.sfx('cartImpact');}
+      if(H.Physics.overlap(this,g.hans)&&g.hans.invulnerable<=0){g.hans.hurt(g,false,this);H.Audio.sfx('cartImpact');}
     }
     draw(ctx,g) {H.Sprites.draw(ctx,'cart',Math.round(this.x),Math.round(this.y),{frame:Math.floor(g.time*12)%4,facing:-1});}
   };
@@ -53,13 +53,23 @@
     drawWarnings(ctx,g) {
       if((g.state&&g.state!=='playing')||(g.boss&&(g.boss.active||g.boss.cry)))return;
       const P=H.P,S=H.Sprites;
-      const lanes=new Map();
+      const lanes=new Map(),mobile=H.Mobile&&H.Mobile.isMobile();let slot=0;
       for(const item of this.warnings.concat(this.carts.filter(c=>c.x>=g.hans.x&&c.x>g.camera+400)))lanes.set(item.lane+'|'+Math.round(item.y),{name:item.lane,y:item.y});
       for(const lane of lanes.values()){
         const warnings=this.warnings.filter(w=>w.lane===lane.name&&Math.abs(w.y-lane.y)<1);
         const approaching=this.carts.filter(c=>c.lane===lane.name&&Math.abs(c.y-lane.y)<1&&c.x>=g.hans.x&&c.x>g.camera+400);
         if(!warnings.length&&!approaching.length)continue;
-        const y=Math.max(54,Math.min(224,Math.round(lane.y)-25)),blink=Math.floor(g.time*5)%2===0;
+        const blink=Math.floor(g.time*5)%2===0;
+        if(mobile){
+          // Mobile: a fixed message band below the HUD, one box per lane, away
+          // from the thumb buttons. A small marker at the lane height remains.
+          const w=110,edge=g.viewWidth||480,x=Math.round(edge/2-(w+4)+slot*(w+8)),y=g.messageBandY||40;slot++;
+          ctx.fillStyle=P.ink;ctx.fillRect(x,y,w,18);ctx.fillStyle=blink?P.orange:P.orangeLight;ctx.fillRect(x+1,y+1,w-2,16);
+          S.text(ctx,'Wagen < '+lane.name,x+w/2,y+6,{color:P.ink,align:'center'});
+          const ly=Math.max(54,Math.min(224,Math.round(lane.y)-4));ctx.fillStyle=P.ink;ctx.fillRect(edge-14,ly,14,12);ctx.fillStyle=blink?P.orange:P.orangeLight;ctx.fillRect(edge-13,ly+1,12,10);S.text(ctx,'<',edge-7,ly+3,{color:P.ink,align:'center'});
+          continue;
+        }
+        const y=Math.max(54,Math.min(224,Math.round(lane.y)-25));
         const edge=g.viewWidth||480;ctx.fillStyle=P.ink;ctx.fillRect(edge-84,y,84,24);ctx.fillStyle=blink?P.orange:P.orangeLight;ctx.fillRect(edge-82,y+2,80,20);
         S.text(ctx,'Wagen! <',edge-42,y+5,{color:P.ink,align:'center'});
         S.text(ctx,lane.name,edge-42,y+14,{color:P.ink,align:'center'});
