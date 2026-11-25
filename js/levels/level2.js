@@ -32,8 +32,10 @@
     { id: 'field-switch-3', kind: 'switch', x: 4188, y: 126 },
     { id: 'field-switch-4', kind: 'switch', x: 6460, y: 126 },
     { id: 'field-switch-5', kind: 'switch', x: 8560, y: 126 },
-    { id: 'field-switch-6', kind: 'switch', x: 9852, y: 126 }
+    { id: 'field-switch-6', kind: 'switch', x: 9852, y: 126 },
+    { id: 'field-secret', kind: 'secret', x: 7090, y: 116 }
   ];
+  [3400, 8500].forEach(function (x) { enemies.push({ x: x, y: 216, kind: 'thrower', left: x, right: x }); });
   [320, 900, 1350, 2040, 2690, 3350, 3800, 4430, 5000, 5470, 5940, 6610, 7130, 7730, 8170, 8800, 9300, 9860, 10220, 10820].forEach(function (x, i) {
     items.push({ id: 'field-beer-' + i, kind: 'beer', x: x, y: 222 });
   });
@@ -42,6 +44,8 @@
   });
   var decorations = [
     { id: 'field-welcome', type: 'sign', x: 30, y: 120, w: 186, h: 42, text: 'Frische Luft!\nDie Kabinen sind da hinten.' },
+    { id: 'field-stage-2', type: 'sign', x: 4090, y: 96, w: 168, h: 34, text: 'Etappe 2\nBänke und Fans' },
+    { id: 'field-stage-3', type: 'sign', x: 7480, y: 96, w: 168, h: 34, text: 'Etappe 3\nAb zu den Kabinen' },
     { id: 'boss-warning', type: 'sign', x: 10800, y: 128, w: 186, h: 42, text: 'Oberfan voraus!\nBälle wegpeitschen.' },
     { id: 'changing-room', type: 'building', x: 11670, y: 132, w: 224, h: 108, text: 'BELEGT' },
     { id: 'occupied', type: 'sign', x: 11740, y: 150, w: 82, h: 22, text: 'BELEGT' }
@@ -55,7 +59,8 @@
     id: 2, theme: 'field', name: 'Sportplatz', width: width, height: 270,
     spawn: { x: 48, y: 216 }, goal: { x: 11880, y: 216 },
     platforms: platforms, enemies: enemies, items: items,
-    checkpoints: [{ id: 'field-patch-1', x: 4000, y: 212 }, { id: 'field-patch-2', x: 10500, y: 212 }],
+    checkpoints: [{ id: 'field-patch-1', x: 4000, y: 212 }, { id: 'field-patch-mid', x: 7400, y: 212 }, { id: 'field-patch-2', x: 10500, y: 212 }],
+    hazards: [{ x: 2010, y: 234, w: 48, h: 6 }, { x: 6000, y: 234, w: 56, h: 6 }, { x: 9000, y: 234, w: 48, h: 6 }],
     decorations: decorations,
     easterEggs: [
       { id: 'kalte-naechte', type: 'sign', x: 5952, y: 106, w: 292, h: 58, text: 'Das Internet ist Nachts wegen der kalten Temperaturen nicht verfügbar' }

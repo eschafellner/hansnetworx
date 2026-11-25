@@ -1,0 +1,19 @@
+OK wider camera reveals 96 additional world pixels behind Hans
+OK 480/576 width: real enemy motion, activation, health and score are identical at the same world position
+OK enemy activation boundary remains the original world-position window
+OK automatic cart event warns and spawns through the real spawner
+OK 480/576 width: cart warning timing, spawn position and motion are identical
+OK cart automatic spawn uses the original world-position reference
+OK pause releases any screen wake lock
+OK active mobile play acquires one screen wake lock (API stub)
+OK manual pause releases the screen wake lock
+OK portrait rotation releases the screen wake lock
+OK returning to landscape reacquires the screen wake lock
+OK background visibility event pauses gameplay and releases the screen wake lock
+OK returning from background retains pause and does not acquire a screen wake lock
+OK explicit resume after background reacquires the screen wake lock
+OK returning to the title releases the screen wake lock
+OK unsupported Wake Lock API leaves play and pause usable
+OK unsupported Fullscreen API shows Home Screen installation hint
+OK fullscreen button routes entry and exit through Fullscreen API (stub)
+OK no browser console errors in focused runtime checks

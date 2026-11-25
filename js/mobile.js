@@ -47,7 +47,7 @@
       else if(audio.parentElement!==stage)stage.appendChild(audio);
       audio.hidden=g.state!=='pause';
       if(showMenu){
-        const key=g.state+'|'+g.pauseTitle+'|'+g.levelIndex;
+        const key=g.state+'|'+g.pauseTitle+'|'+g.levelIndex+'|'+g.menuVersion+'|'+(g.result?g.result.time:0);
         if(menuKey!==key){menuKey=key;buildMenu(g);}
       }else menuKey='';
       byId('mobile-mute').textContent=H.Audio.isMuted()?'×':'♪';byId('mobile-mute').setAttribute('aria-label',H.Audio.isMuted()?'Ton einschalten':'Ton ausschalten');
@@ -58,11 +58,14 @@
       byId('mobile-menu-buttons').querySelectorAll('button').forEach(button=>{
         const active=Number(button.dataset.menuIndex)===g.selected;
         button.classList.toggle('selected',active);button.setAttribute('aria-current',active?'true':'false');
+        // Keyboard/gamepad navigation moves the real focus along, so Enter acts on what is shown.
+        if(active&&!I.touch()&&menu.contains(document.activeElement)&&document.activeElement!==button)button.focus({preventScroll:true});
       });
     },
     updateHUD() {
       const g=H.Game;if(!g||!g.hans||hud.hidden)return;
-      if(lastHearts!==g.hans.hearts){lastHearts=g.hans.hearts;byId('mobile-hearts').textContent='♥'.repeat(lastHearts)+'♡'.repeat(5-lastHearts);byId('mobile-hearts').setAttribute('aria-label',lastHearts+' von 5 Herzen');}
+      const maxH=g.hans.maxHearts||5;
+      if(lastHearts!==g.hans.hearts+'/'+maxH){lastHearts=g.hans.hearts+'/'+maxH;const n=Math.max(0,g.hans.hearts);byId('mobile-hearts').textContent='♥'.repeat(n)+'♡'.repeat(Math.max(0,maxH-n));byId('mobile-hearts').setAttribute('aria-label',n+' von '+maxH+' Herzen');}
       if(lastScore!==g.score){lastScore=g.score;byId('mobile-score').textContent=String(g.score).padStart(6,'0')+' Punkte';}
       const switches=g.switches+'/'+g.totalSwitches;
       if(lastSwitches!==switches){lastSwitches=switches;byId('mobile-switches').textContent='Switches '+switches;}
@@ -71,16 +74,19 @@
     }
   };
   function buildMenu(g) {
-    const state=g.state,over=state==='gameOver',end=state==='end',pause=state==='pause',title=state==='title',help=state==='controls';
+    const state=g.state,over=state==='gameOver',end=state==='end',pause=state==='pause',title=state==='title',help=state==='controls',opts=state==='options',select=state==='levelSelect',salz=state==='x9',r=g.result;
     byId('mobile-kicker').textContent=title?'VEREINSABEND · DAS SPIEL':pause?'KABEL ABLEGEN. SCHULTERN LOCKERN.':'';
-    byId('mobile-title').textContent=title?'Hans-networX':pause?g.pauseTitle:help?'Touch-Steuerung':over?'Game Over':end?'Feierabend!':'Level geschafft!';
-    byId('mobile-description').textContent=title?'Drei Levels. Ein Kabel. Viele Nörgler.':pause?'':help?'Links bewegen. Rechts springen und schwingen.':over?'Am letzten Patchfeld geht es weiter.':end?'Der Rechnungsabschluss ist durch. Hans darf endlich duschen.':g.levelIndex===0?'Die Halle läuft. Nächster Halt: Sportplatz.':'Kabine frei. Weiter zum Großmarkt.';
-    byId('mobile-result').textContent=title?'Highscore '+String(g.highscore).padStart(6,'0'):pause||help?'':'Punkte '+g.score+' · Highscore '+g.highscore+' · Switches '+g.switches+'/'+g.totalSwitches;
+    byId('mobile-title').textContent=title?'Hans-networX':pause?g.pauseTitle:help?'Touch-Steuerung':salz?H.u('==AdtFmesF2U'):opts?'Optionen':select?'Level wählen':over?'Game Over':end?'Feierabend!':'Level geschafft!';
+    byId('mobile-description').textContent=title?'Drei Levels. Ein Kabel. Viele Nörgler.':pause||opts?'':salz?g.x9Text:select?'Sterne: alle Switches · ohne Schaden · schnell':help?'Links bewegen. Rechts springen und schwingen.':over?'Am letzten Patchfeld geht es weiter.':end?'Der Rechnungsabschluss ist durch. Hans darf endlich duschen.':g.levelIndex===0?'Die Halle läuft. Nächster Halt: Sportplatz.':'Kabine frei. Weiter zum Großmarkt.';
+    byId('mobile-result').textContent=title?'Highscore '+String(g.highscore).padStart(6,'0'):salz?H.Progress.token()+' · '+g.x9Note:pause||help||opts||select?'':'Punkte '+g.score+' · Highscore '+g.highscore+' · Switches '+g.switches+'/'+g.totalSwitches+
+      (r&&!over?' · Sterne '+'★'.repeat(r.stars)+'☆'.repeat(3-r.stars)+' · Zeit '+H.formatTime(r.time)+(r.newTime?' (Bestzeit!)':'')+(r.bonuses.length?' · '+r.bonuses.map(b=>b[0]+' +'+b[1]).join(', '):''):'');
     byId('mobile-pause-settings').hidden=!pause;byId('mobile-controls-help').hidden=!help;
     menu.classList.toggle('pause-menu',pause);menu.classList.toggle('help-menu',help);menu.classList.toggle('title-menu',title);
-    const labels=title?['Zum Starten tippen','Steuerung']:pause?['Weiter','Steuerung','Zum Titel']:help?['Zurück']:over?['Nochmal','Zum Titel']:end?['Neue Runde','Zum Titel']:[g.levelIndex===0?'Zum Sportplatz':'Zum Großmarkt','Zum Titel'];
+    const labels=g.menuLabels().map((l,i)=>title&&i===0?'Zum Starten tippen':l);
     const buttons=byId('mobile-menu-buttons');buttons.replaceChildren();
-    labels.forEach((text,index)=>{const button=document.createElement('button');button.type='button';button.textContent=text;button.dataset.menuIndex=index;button.addEventListener('click',()=>{if(I.onGesture)I.onGesture();I.clear();const action=g.menuActions()[index];if(action)action();});buttons.appendChild(button);});
+    labels.forEach((text,index)=>{const button=document.createElement('button');button.type='button';button.textContent=text;button.dataset.menuIndex=index;button.addEventListener('click',()=>{if(I.onGesture)I.onGesture();I.clear();const action=g.menuActions()[index];if(action)action();M.syncState();});button.addEventListener('focus',()=>{if(g.selected!==index){g.selected=index;M.syncSelection();}});buttons.appendChild(button);});
+    // Entering a menu by keyboard puts the focus on the first action.
+    if(!I.touch()){const first=buttons.querySelector('button[data-menu-index="'+g.selected+'"]');if(first)first.focus({preventScroll:true});}
   }
   const bindings=[['touch-handedness','handedness'],['touch-movement','movement'],['touch-size','size'],['touch-opacity','opacity'],['touch-vibration','vibration']];
   bindings.forEach(([id,key])=>{

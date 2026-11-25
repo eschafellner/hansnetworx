@@ -38,8 +38,12 @@
     { id: 'hall-switch-3', kind: 'switch', x: 3520, y: 126 },
     { id: 'hall-switch-4', kind: 'switch', x: 5160, y: 126 },
     { id: 'hall-switch-5', kind: 'switch', x: 8196, y: 126 },
-    { id: 'hall-switch-6', kind: 'switch', x: 9900, y: 126 }
+    { id: 'hall-switch-6', kind: 'switch', x: 9900, y: 126 },
+    // Hidden above the highest table of the ninth group, the only top table without a switch.
+    { id: 'hall-secret', kind: 'secret', x: 6920, y: 116 }
   ];
+  // Beer throwers stand still and lob cans; whip the can back or jump over it.
+  [2700, 7700].forEach(function (x) { enemies.push({ x: x, y: 216, kind: 'thrower', left: x, right: x }); });
   [360, 900, 1380, 1840, 2470, 2920, 3400, 4080, 4740, 5300, 5910, 6480, 7000, 7580, 8300, 8840, 9440, 10020, 10770, 11450].forEach(function (x, i) {
     items.push({ id: 'hall-beer-' + i, kind: 'beer', x: x, y: 222 });
   });
@@ -51,6 +55,8 @@
     { id: 'welcome', type: 'sign', x: 24, y: 116, w: 174, h: 42, text: 'Vereinsabend\nAlle Kabel führen zu Hans.' },
     { id: 'first-jump', type: 'sign', x: 1410, y: 160, w: 168, h: 34, text: 'Lücke voraus!\nZweimal springen hilft.' },
     { id: 'cable-hint', type: 'sign', x: 2260, y: 112, w: 180, h: 34, text: 'Oben + Peitsche:\nAuch Nörgler auf Tischen!' },
+    { id: 'hall-stage-2', type: 'sign', x: 4090, y: 96, w: 168, h: 34, text: 'Etappe 2\nTische und Doppelsprünge' },
+    { id: 'hall-stage-3', type: 'sign', x: 8090, y: 96, w: 168, h: 34, text: 'Etappe 3\nEndspurt zum Serverraum' },
     { id: 'hall-exit', type: 'sign', x: 11680, y: 120, w: 174, h: 34, text: 'Serverraum\nBitte Kabel mitnehmen.' }
   ];
   for (var x = 280, n = 0; x < width - 350; x += 720, n++) {
@@ -66,6 +72,7 @@
     platforms: platforms, enemies: enemies, items: items,
     checkpoints: [{ id: 'hall-patch-1', x: 4000, y: 212 }, { id: 'hall-patch-2', x: 8000, y: 212 }],
     decorations: decorations,
+    hazards: [{ x: 2480, y: 234, w: 48, h: 6 }, { x: 5700, y: 234, w: 56, h: 6 }, { x: 9180, y: 234, w: 48, h: 6 }],
     easterEggs: [
       { id: 'wlan', type: 'sign', x: 2880, y: 84, w: 194, h: 28, text: 'WLAN-Passwort: haag2016' },
       { id: 'montag', type: 'banner', x: 9220, y: 72, w: 226, h: 28, text: 'Turniere starten am Montag' }

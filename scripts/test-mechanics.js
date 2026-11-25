@@ -243,6 +243,24 @@ test('The defeated airborne Oberfan keeps falling and is harmless on the final h
   assert.equal(g.hans.hearts, 5);
 });
 
+test('Every level run creates all six switches, and collecting them gives 6/6 plus one bonus', () => {
+  for (const level of H.Levels) {
+    // Two fresh runs (start and retry) must both contain the same six switches.
+    for (let run = 0; run < 2; run++) {
+      const g = game();
+      g.items = level.items.map(d => new H.Item(d));
+      const switches = g.items.filter(i => i.kind === 'switch');
+      assert.equal(switches.length, 6, level.name + ': run ' + run + ' has ' + switches.length + ' switches');
+      g.totalSwitches = switches.length;
+      for (const s of switches) { g.hans.x = s.x; g.hans.y = s.y - 6; s.update(g); }
+      assert.equal(g.switches, 6, level.name + ': not every switch could be collected');
+      assert.equal(g.bonus, 1000, level.name + ': completion bonus missing');
+      for (const s of switches) { s.update(g); }
+      assert.equal(g.switches, 6, level.name + ': a switch counted twice');
+    }
+  }
+});
+
 let failures = 0;
 for (const { name, body } of tests) {
   try { body(); console.log('OK  ' + name); }

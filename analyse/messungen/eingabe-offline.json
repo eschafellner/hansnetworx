@@ -1,0 +1,596 @@
+{
+  "browser": "153.0.8010.12",
+  "checks": {
+    "desktopTitlePalette": {
+      "unique": 14,
+      "outside": [],
+      "outsidePixels": 0
+    },
+    "desktopFirstTab": "game",
+    "walkDelta": 29.34418942398608,
+    "crouch": {
+      "crouch": true,
+      "physicsHeight": 24
+    },
+    "jump": {
+      "short": {
+        "min": 191.80555555555554,
+        "jumps": 1,
+        "keyToSampleMs": 12.399999999906868,
+        "height": 24.194444444444457
+      },
+      "long": {
+        "min": 173.25,
+        "jumps": 1,
+        "keyToSampleMs": 12.5,
+        "height": 42.75
+      },
+      "double": {
+        "min": 130.5,
+        "jumps": 2,
+        "keyToSampleMs": 12.399999999906868,
+        "height": 85.5
+      }
+    },
+    "keyboardUpStrike": {
+      "upAttack": true,
+      "airborne": true,
+      "attackTime": 0.28
+    },
+    "desktopGameplayPalette": {
+      "unique": 16,
+      "outside": [],
+      "outsidePixels": 0
+    },
+    "desktopPausePalette": {
+      "unique": 21,
+      "outside": [
+        [
+          "#ada69a",
+          14685
+        ],
+        [
+          "#69625b",
+          12531
+        ],
+        [
+          "#827b73",
+          6517
+        ],
+        [
+          "#68462f",
+          3366
+        ],
+        [
+          "#738f9d",
+          2817
+        ],
+        [
+          "#835c3e",
+          2083
+        ],
+        [
+          "#99a3a7",
+          1079
+        ],
+        [
+          "#60707c",
+          931
+        ],
+        [
+          "#433932",
+          641
+        ],
+        [
+          "#ae7a28",
+          325
+        ]
+      ],
+      "outsidePixels": 45197
+    },
+    "pauseFirst": "Auch der Obmann braucht mal Pause",
+    "pauseSecond": "Pause",
+    "offlineHttp": {
+      "controller": "http://127.0.0.1:8765/service-worker.js",
+      "caches": [
+        "hans-networx-mobile-v1"
+      ],
+      "external": [],
+      "plays": true
+    },
+    "offlineFile": {
+      "plays": true,
+      "manifest": false
+    },
+    "667×375": {
+      "audioBefore": false,
+      "audioAfter": {
+        "state": "running",
+        "volumes": {
+          "music": 0.22,
+          "effects": 0.62
+        }
+      },
+      "multi": {
+        "right": true,
+        "jump": true,
+        "attack": true,
+        "deltaX": 9.717653400000003,
+        "airborne": true,
+        "swings": true
+      },
+      "released": true,
+      "doubleJump": true,
+      "diagonal": {
+        "right": true,
+        "down": true,
+        "crouch": true,
+        "vx": 46.06302703148761
+      },
+      "touchUpStrike": {
+        "up": true,
+        "jumps": 0,
+        "attacking": true
+      },
+      "cancelClears": true,
+      "dragPauseCancels": true,
+      "rotate": {
+        "frozen": true,
+        "notice": true
+      },
+      "pauseBounds": {
+        "panel": {
+          "y": 61.296875,
+          "bottom": 313.6875
+        },
+        "controls": [
+          {
+            "name": "Weiter",
+            "w": 175,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Steuerung",
+            "w": 175,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Zum Titel",
+            "w": 175,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Musik",
+            "w": 153,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Effekte",
+            "w": 144.59375,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-handedness",
+            "w": 117,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-movement",
+            "w": 117,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-size",
+            "w": 117,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-opacity",
+            "w": 117,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-vibration",
+            "w": 48,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          }
+        ]
+      },
+      "haptics": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "keyboardFocusBefore": {
+        "focused": true,
+        "selected": false
+      },
+      "keyboardFocusAfter": "playing"
+    },
+    "932×430": {
+      "audioBefore": false,
+      "audioAfter": {
+        "state": "running",
+        "volumes": {
+          "music": 0.22,
+          "effects": 0.62
+        }
+      },
+      "multi": {
+        "right": true,
+        "jump": true,
+        "attack": true,
+        "deltaX": 9.717653400000003,
+        "airborne": true,
+        "swings": true
+      },
+      "released": true,
+      "doubleJump": true,
+      "diagonal": {
+        "right": true,
+        "down": true,
+        "crouch": true,
+        "vx": 46.06302698124132
+      },
+      "touchUpStrike": {
+        "up": true,
+        "jumps": 0,
+        "attacking": true
+      },
+      "cancelClears": true,
+      "dragPauseCancels": true,
+      "rotate": {
+        "frozen": true,
+        "notice": true
+      },
+      "pauseBounds": {
+        "panel": {
+          "y": 88.796875,
+          "bottom": 341.1875
+        },
+        "controls": [
+          {
+            "name": "Weiter",
+            "w": 235.875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Steuerung",
+            "w": 235.875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Zum Titel",
+            "w": 235.875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Musik",
+            "w": 226.046875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Effekte",
+            "w": 217.65625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-handedness",
+            "w": 190.046875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-movement",
+            "w": 190.0625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-size",
+            "w": 190.046875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-opacity",
+            "w": 190.0625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-vibration",
+            "w": 48,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          }
+        ]
+      },
+      "haptics": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "568×320": {
+      "audioBefore": false,
+      "audioAfter": {
+        "state": "running",
+        "volumes": {
+          "music": 0.22,
+          "effects": 0.62
+        }
+      },
+      "multi": {
+        "right": true,
+        "jump": true,
+        "attack": true,
+        "deltaX": 9.717653400000003,
+        "airborne": true,
+        "swings": true
+      },
+      "released": true,
+      "doubleJump": true,
+      "diagonal": {
+        "right": true,
+        "down": true,
+        "crouch": true,
+        "vx": 46.06302703148761
+      },
+      "touchUpStrike": {
+        "up": true,
+        "jumps": 0,
+        "attacking": true
+      },
+      "cancelClears": true,
+      "dragPauseCancels": true,
+      "rotate": {
+        "frozen": true,
+        "notice": true
+      },
+      "pauseBounds": {
+        "panel": {
+          "y": 33.796875,
+          "bottom": 286.1875
+        },
+        "controls": [
+          {
+            "name": "Weiter",
+            "w": 145.875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Steuerung",
+            "w": 145.875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Zum Titel",
+            "w": 145.875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Musik",
+            "w": 118.0625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Effekte",
+            "w": 109.65625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-handedness",
+            "w": 82.0625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-movement",
+            "w": 82.0625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-size",
+            "w": 82.0625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-opacity",
+            "w": 82.0625,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-vibration",
+            "w": 48,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          }
+        ]
+      },
+      "haptics": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "640×280": {
+      "audioBefore": false,
+      "audioAfter": {
+        "state": "running",
+        "volumes": {
+          "music": 0.22,
+          "effects": 0.62
+        }
+      },
+      "multi": {
+        "right": true,
+        "jump": true,
+        "attack": true,
+        "deltaX": 9.717653400000003,
+        "airborne": true,
+        "swings": true
+      },
+      "released": true,
+      "doubleJump": true,
+      "diagonal": {
+        "right": true,
+        "down": true,
+        "crouch": true,
+        "vx": 46.06302703148761
+      },
+      "touchUpStrike": {
+        "up": true,
+        "jumps": 0,
+        "attacking": true
+      },
+      "cancelClears": true,
+      "dragPauseCancels": true,
+      "rotate": {
+        "frozen": true,
+        "notice": true
+      },
+      "pauseBounds": {
+        "panel": {
+          "y": 13.796875,
+          "bottom": 266.1875
+        },
+        "controls": [
+          {
+            "name": "Weiter",
+            "w": 167.046875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Steuerung",
+            "w": 167.046875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Zum Titel",
+            "w": 167.046875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Musik",
+            "w": 143.46875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "Lautstärke Effekte",
+            "w": 135.078125,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-handedness",
+            "w": 107.46875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-movement",
+            "w": 107.484375,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-size",
+            "w": 107.46875,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-opacity",
+            "w": 107.484375,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          },
+          {
+            "name": "touch-vibration",
+            "w": 48,
+            "h": 48,
+            "outside": false,
+            "outsidePanel": false
+          }
+        ]
+      },
+      "haptics": [
+        12,
+        12,
+        12,
+        12
+      ]
+    }
+  },
+  "log": []
+}

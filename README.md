@@ -25,6 +25,8 @@ eine einzelne HTML-Datei enthält die weiteren Skripte nicht.
 | Ducken | Pfeil runter oder S |
 | Kabel schwingen | X, J oder Enter |
 | Nach oben schlagen | Oben halten und Kabel schwingen |
+| Nur nach oben zielen (ohne Sprung) | U |
+| Rutschen | Im Lauf Pfeil runter / S |
 | Pause | P oder Esc |
 | Ton an/aus | M |
 | Menüs | Pfeile, Enter/Leertaste oder anklicken |
@@ -60,9 +62,38 @@ Seitenwechsel oder Audio-Unterbrechung bleibt dagegen das Pausenmenü stehen;
 zum Weiterspielen bewusst **Weiter** wählen. Der erste Pausentitel pro Level
 bleibt »Auch der Obmann braucht mal Pause«.
 
+## Optionen, Wertung und Fortschritt
+
+- **Optionen** (Titel und Pause): Schwierigkeit *Leicht* (7 Herzen), *Normal*
+  (5 Herzen) oder *Profi* (3 Herzen, keine Patchfelder), reduzierte Effekte
+  (kein Wackeln, kein Hit-Stop, kein Aufblitzen; folgt `prefers-reduced-motion`),
+  hoher Kontrast (ruhigerer, dunklerer Hintergrund), Speedrun-Uhr mit Bestzeit
+  und frei belegbare Tasten (Pfeile, Enter, P/Esc und M bleiben immer gültig).
+- **Gamepad:** Stick oder Steuerkreuz laufen, A/Y springen, B/X Kabel,
+  Start Pause, Select Ton. Funktioniert auch in allen Menüs.
+- **Wertung:** Am Levelende gibt es bis zu drei Sterne (alle Switches, ohne
+  Schaden, unter 2:10) und Boni: *Fehlerfrei* +1.000, *Gastfreundlich* +500
+  (kein Gast getroffen) und einen Zeitbonus (10 Punkte je Sekunde unter 2:30).
+- **Fortschritt:** Geschaffte Level, Sterne, Bestzeiten und gefundene goldene
+  Stecker werden in `hans-networx-progress` gespeichert. Ab dem ersten
+  geschafften Level gibt es im Titel **Level wählen**.
+- **Geheimnisse:** In jedem Level liegt ein goldener Stecker (+500) auf einer
+  hohen Plattform abseits des Hauptwegs.
+- **Neue Hindernisse:** Bierwerfer stehen still, kündigen jeden Wurf mit
+  erhobener Dose und »!« an; Dosen lassen sich zurückschlagen. Kabelsalat am
+  Boden bremst Hans auf halbe Geschwindigkeit, schadet aber nicht.
+- **Bosse:** Vor jedem Boss gibt es einen kurzen Dialog (Enter/Tippen
+  überspringt). Wurfzeichen bleiben auch während der Schutzzeit sichtbar,
+  Phase zwei zeigt Dampf und ein Aufblitzen, die Lebensleiste ist in
+  Treffer-Segmente geteilt, zurückgeschlagene Geschosse tragen einen Pfeil.
+  Rückstoß wirft Hans immer vom Treffer weg.
+- Sportplatz und Großmarkt haben ein drittes Patchfeld in der Mitte; Etappen-
+  schilder gliedern die Level.
+
 ## Spielregeln
 
-- Hans hat fünf Herzen und nach einem Treffer 1,5 Sekunden Schutz.
+- Hans hat (auf *Normal*) fünf Herzen und nach einem Treffer 1,5 Sekunden Schutz.
+  Ducken oder Rutschen verkleinert die Trefferfläche gegen Gäste und Geschosse.
 - Ein Sturz kostet ein Herz und setzt ihn an das letzte Patchfeld zurück.
 - Bei Game Over startet »Nochmal« dort mit fünf Herzen. Versuche sind unbegrenzt.
 - Getroffene Gäste weinen und laufen harmlos davon. Sie geben **keine Punkte**.

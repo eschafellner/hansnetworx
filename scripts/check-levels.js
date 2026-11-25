@@ -89,8 +89,22 @@ for (const level of levels) {
     assert(obj.x >= 0 && obj.x < level.width, level.name + ': object outside horizontal bounds ' + obj.id);
     assert(obj.y >= 0 && obj.y < level.height, level.name + ': object outside vertical bounds ' + obj.id);
   }
-  assert.equal(level.checkpoints.length, 2, level.name + ': needs two checkpoints');
+  assert(level.checkpoints.length >= 2 && level.checkpoints.length <= 3, level.name + ': needs two or three checkpoints');
+  for (let i = 1; i < level.checkpoints.length; i++) assert(level.checkpoints[i].x > level.checkpoints[i - 1].x, level.name + ': checkpoints out of order');
+  for (const item of level.items.filter(i => i.kind === 'secret')) assert(level.platforms.some(p => p.y < 240 && item.x >= p.x - 4 && item.x + 12 <= p.x + p.w + 4 && p.y - item.y > 0 && p.y - item.y < 40), level.name + ': secret must rest above a platform');
   assert.equal(level.items.filter(item => item.kind === 'switch').length, 6, level.name + ': needs six switches');
+  // Every switch must be a separate, uncovered pickup: unique id, not inside a
+  // platform, not stacked on another item, and spread along the level.
+  const switches = level.items.filter(item => item.kind === 'switch');
+  assert.equal(new Set(switches.map(s => s.id)).size, 6, level.name + ': duplicate switch ids');
+  const box = o => ({ x: o.x, y: o.y, w: o.w || 12, h: o.h || 12 });
+  const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  for (const s of switches) {
+    assert(!level.platforms.some(p => hit(box(s), p)), level.name + ': ' + s.id + ' is inside a platform');
+    assert(!level.items.some(o => o !== s && hit(box(s), box(o))), level.name + ': ' + s.id + ' overlaps another item');
+  }
+  const xs = switches.map(s => s.x).sort((a, b) => a - b);
+  assert(xs.slice(1).every((x, i) => x - xs[i] > 400), level.name + ': switches too close together');
   assert(level.width >= 10000 && level.width <= 12000, level.name + ': width outside requested range');
   assert(level.complaints.every(line => line.length <= 28), level.name + ': complaint longer than 28 characters');
   const floors = level.platforms.filter(platform => platform.type === 'ground').sort((a, b) => a.x - b.x);
@@ -152,7 +166,7 @@ for (const level of levels) {
     }
   }
   const directSeconds = (level.goal.x - level.spawn.x) / SPEED;
-  console.log(level.name + ': OK | ' + seen.size + ' reachable platforms | largest gap ' + maxGap + 'px | 6 reachable switches | 2 checkpoints | direct run ' + directSeconds.toFixed(1) + 's (~115–135s with pickup routes)');
+  console.log(level.name + ': OK | ' + seen.size + ' reachable platforms | largest gap ' + maxGap + 'px | 6 reachable switches | ' + level.checkpoints.length + ' checkpoints | direct run ' + directSeconds.toFixed(1) + 's (~115–135s with pickup routes)');
 }
 console.log('Jump check: single ' + singleHeight.toFixed(1) + 'px high / ' + singleRange.toFixed(1) + 'px far; double ' + doubleHeight.toFixed(1) + 'px high; 15% timing margin.');
 console.log('Exact Easter eggs: OK (2 in the hall, 1 on the sports field, 1 menu board in the market).');

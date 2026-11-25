@@ -1,0 +1,16 @@
+OK  Short keypress makes a smaller jump; a held jump clears a two-tile step
+OK  Double jump gains height, blocks a third jump and recharges on landing
+OK  Coyote time permits a jump after walking off and preserves the second jump
+OK  A jump pressed just before landing is buffered until the landing
+OK  The actual 60 Hz movement clears every designed pit with a double jump
+OK  Damage costs one heart, respects invulnerability, and pits return to a checkpoint
+OK  The cable calms an enemy without points; a crying guest cannot hurt Hans
+OK  Cable windup and recovery do not hit, and an active swing keeps its direction
+OK  Patrols turn inward at a boundary and keep moving away on later frames
+OK  Hit jumping guests keep gravity on the rise and fall, then land harmlessly
+OK  Crying guests land on one-way tables, fall from their edges and leave pits
+OK  Pizza heals or rewards full health; beer and switches score once with one completion bonus
+OK  Oberfan needs eight distinct hits and ignores hits during immunity
+OK  A cable swing reflects a ball, which becomes harmless and can hit the boss
+OK  The defeated airborne Oberfan keeps falling and is harmless on the final hit
+15/15 mechanics regressions passed.

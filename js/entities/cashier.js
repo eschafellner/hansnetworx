@@ -35,14 +35,15 @@
       }
       H.Physics.move(this,dt,g.platforms);
       // The held-up folder and exclamation mark announce every volley.
-      this.throwCue=this.timer<=.45;
+      this.throwCue=this.timer<=.55;
       if(this.timer<=0) {this.throwFolders(g);this.timer=fast?1.45:2.1;this.throwCue=false;}
       const box=g.hans.attackBox();
       if(box&&this.lastAttack!==g.hans.attackId&&H.Physics.overlap(box,this)) {
         this.lastAttack=g.hans.attackId;this.hit(g);
       }
       if(this.cry)return;
-      if(H.Physics.overlap(this,g.hans))g.hans.hurt(g);
+      if(H.Physics.overlap(this,g.hans))g.hans.hurt(g,false,this);
+      const body=g.hans.hurtBox?g.hans.hurtBox():g.hans;
       for(const folder of this.folders) {
         folder.age+=dt;folder.vy+=360*dt;
         folder.x+=folder.vx*dt;folder.y+=folder.vy*dt;
@@ -53,8 +54,8 @@
         if(folder.reflected&&H.Physics.overlap(folder,this)) {
           folder.dead=true;this.hit(g);if(this.cry)return;
         }
-        if(!folder.reflected&&H.Physics.overlap(folder,g.hans)) {
-          const hearts=g.hans.hearts;g.hans.hurt(g);folder.dead=true;
+        if(!folder.reflected&&H.Physics.overlap(folder,body)) {
+          const hearts=g.hans.hearts;g.hans.hurt(g,false,folder);folder.dead=true;
           if(g.hans.hearts<hearts)H.Audio.sfx('folderHit');
         }
         // Paper settles on the floor instead of bouncing forever like a ball.
@@ -76,9 +77,9 @@
     }
     hit(g) {
       if(this.invulnerable>0||this.cry)return;
-      this.hp--;this.invulnerable=.65;g.shake=.12;
+      this.hp--;this.invulnerable=.65;g.shake=.2;if(g.hitStop!==undefined)g.hitStop=Math.max(g.hitStop,.08);
       H.Audio.sfx('bossHit');g.dust(this.x+16,this.y+15,8,H.P.orange);
-      if(this.hp===Math.floor(this.maxHp/2))g.toast('Zu teuer! Jetzt wird doppelt gebucht.',2.5);
+      if(this.hp===Math.floor(this.maxHp/2)){g.toast('Zu teuer! Jetzt wird doppelt gebucht.',2.5);if(g.flash!==undefined)g.flash=.3;g.dust(this.x+16,this.y,14,H.P.red);}
       if(this.hp<=0) {
         this.cry=true;this.facing=1;this.throwCue=false;this.folders=[];
         g.bubbles.current=null;H.Audio.sfx('cry');H.Audio.setTrack('market');
@@ -90,14 +91,20 @@
         H.Sprites.draw(ctx,'cashier',Math.round(this.x),Math.round(this.y),{
           frame:Math.floor(time*(this.cry?12:6))%4,facing:this.facing,cry:this.cry
         });
-        if(this.throwCue&&!this.cry) {
-          H.Sprites.draw(ctx,'folder',Math.round(this.x+(this.facing>0?26:-7)),Math.round(this.y+2));
-          H.Sprites.text(ctx,'!',Math.round(this.x+16),Math.round(this.y-11),{color:H.P.orange,align:'center'});
-        }
       }
-      for(const folder of this.folders)H.Sprites.draw(ctx,'folder',Math.round(folder.x),Math.round(folder.y),{
+      // The volley cue is drawn outside the blink so immunity never hides it.
+      // Phase two shows two folders: two arcs follow.
+      if(!this.gone&&this.throwCue&&!this.cry) {
+        const fx=Math.round(this.x+(this.facing>0?26:-7)),fy=Math.round(this.y+2);
+        H.Sprites.draw(ctx,'folder',fx,fy);
+        if(this.phase===2)H.Sprites.draw(ctx,'folder',fx+(this.facing>0?4:-4),fy-7);
+        H.Sprites.text(ctx,this.phase===2?'!!':'!',Math.round(this.x+16),Math.round(this.y-11),{color:H.P.orange,align:'center'});
+      }
+      if(!this.gone&&!this.cry&&this.active&&this.phase===2&&Math.floor(time*6)%2===0){ctx.fillStyle=H.P.red;ctx.fillRect(Math.round(this.x)+6,Math.round(this.y)-4,3,3);ctx.fillRect(Math.round(this.x)+23,Math.round(this.y)-6,3,3);}
+      for(const folder of this.folders){H.Sprites.draw(ctx,'folder',Math.round(folder.x),Math.round(folder.y),{
         frame:Math.floor(folder.age*10)%4,facing:folder.vx<0?-1:1
       });
+        if(folder.reflected){const x=Math.round(folder.x),y=Math.round(folder.y),d=folder.vx<0?-1:1;ctx.fillStyle=H.P.cream;ctx.fillRect(d>0?x+14:x-9,y+4,7,1);ctx.fillRect(d>0?x+19:x-9,y+3,1,3);}}
     }
   };
 }());

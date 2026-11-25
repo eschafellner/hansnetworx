@@ -148,9 +148,9 @@ test('A full ground jump stays safely below the market upper cart lane',()=>{
   assert(top<180,'test did not perform a full jump');assert.equal(g.hans.hearts,5,'upper cart clipped a normal jump underneath');
 });
 
-test('Level three supplies one menu, two checkpoints, six switches and an intact Kassier arena',()=>{
+test('Level three supplies one menu, three checkpoints, six switches and an intact Kassier arena',()=>{
   const level=H.Levels[2];assert(level);assert.equal(level.name,'Lindorfy Gastro Großmarkt');
-  assert.equal(level.checkpoints.length,2);assert.equal(level.items.filter(i=>i.kind==='switch').length,6);
+  assert.equal(level.checkpoints.length,3);assert.equal(level.items.filter(i=>i.kind==='switch').length,6);
   assert.equal(level.easterEggs.length,1);assert.equal(level.easterEggs[0].text,'Käsekrainer 2€\nKäsekrainer 1€\nKäsekrainer -ausverkauft-');
   assert.equal(level.boss.kind,'cashier');assert.equal(level.boss.hp,10);
 });

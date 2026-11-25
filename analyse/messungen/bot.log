@@ -1,0 +1,80 @@
+Direkt playing [
+  {
+    name: 'LAN Party Halle',
+    seconds: 98.817,
+    state: 'levelEnd',
+    scoreDelta: 3400,
+    collection: { beer: 20, pizza: 7 },
+    switches: 0,
+    hearts: 5,
+    minHP: 5,
+    retries: 0,
+    damage: 0
+  },
+  {
+    name: 'Sportplatz',
+    seconds: 105.45,
+    state: 'levelEnd',
+    scoreDelta: 3600,
+    collection: { beer: 20, pizza: 8 },
+    switches: 0,
+    hearts: 2,
+    minHP: 2,
+    retries: 0,
+    damage: 3,
+    remainingBossHP: 0
+  },
+  {
+    name: 'Lindorfy Gastro Großmarkt',
+    seconds: 289.75,
+    state: 'playing',
+    scoreDelta: 3300,
+    collection: { beer: 21, pizza: 8 },
+    switches: 0,
+    hearts: 5,
+    minHP: 0,
+    retries: 15,
+    damage: 77,
+    remainingBossHP: 10
+  }
+] 80 Schadensereignisse
+Lernlauf end [
+  {
+    name: 'LAN Party Halle',
+    seconds: 98.9,
+    state: 'levelEnd',
+    scoreDelta: 5600,
+    collection: { beer: 19, switch: 6, pizza: 7 },
+    switches: 6,
+    hearts: 5,
+    minHP: 4,
+    retries: 0,
+    damage: 1
+  },
+  {
+    name: 'Sportplatz',
+    seconds: 106.367,
+    state: 'levelEnd',
+    scoreDelta: 5500,
+    collection: { beer: 18, switch: 6, pizza: 7 },
+    switches: 6,
+    hearts: 3,
+    minHP: 3,
+    retries: 0,
+    damage: 3,
+    remainingBossHP: 0
+  },
+  {
+    name: 'Lindorfy Gastro Großmarkt',
+    seconds: 110.65,
+    state: 'end',
+    scoreDelta: 5200,
+    collection: { beer: 17, switch: 6, pizza: 7 },
+    switches: 6,
+    hearts: 1,
+    minHP: 1,
+    retries: 0,
+    damage: 6,
+    remainingBossHP: 0
+  }
+] 10 Schadensereignisse
