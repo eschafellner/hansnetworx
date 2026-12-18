@@ -3,7 +3,7 @@
  * Paths are relative, so installation in a subdirectory works too. */
 'use strict';
 const CACHE_PREFIX = 'hans-networx-';
-const CACHE_VERSION = 'features-v3';
+const CACHE_VERSION = 'features-v4';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
