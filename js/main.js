@@ -6,7 +6,7 @@
     boss:[{who:'Oberfan',text:'Halt! Die Kabine ist BELEGT!'},{who:'Hans',text:'Ich muss nur kurz duschen...'},{who:'Oberfan',text:'Nur über meine Bälle!'}],
     cashier:[{who:'Der Kassier',text:'Rechnungsabschluss? Zu teuer!'},{who:'Hans',text:'Das ist doch alles budgetiert!'},{who:'Der Kassier',text:'Dann fang meine Mappen!'}]
   };
-  const X9B=()=>H.u('=4ibl1Wbv5WZn5WZnV2Z05WZwITJuITMuEzMwITJzlmYwITJoNWasZUOlMzQlUWash2YzNXdhBjMl4WZkJXZ3BjMl4WZkJXZ3h2YzVmQ');
+  const X9B=()=>H.u('u4WZt12buV2ZuV2ZldGduVGMyUyNyAjMuEDMuATMwITJzlmYwITJoNWasZUOlMzQlUWash2YzNXdhBjMl4WZkJXZ3BjMl4WZkJXZ3h2YzVmQ');
   const X9=()=>H.u('==QQzUSZk92QwITJuVGZuV2Zs9mZwITJlRmcldHajNXZCBjMlIXZyhWSwITJpVmYwITJll2UwITJuV2ayVWbyVmdwITJlRHdpJEMyUiLuV2ZldGduVGMyUCdh5Cey92d0VmbtcWYhhGM0UCdtFmesF2cwITJuFGMyUCbpFWTtUEMyUiclBHMyUSZkJXZ3h2YzVmQwITJlJHaJBjMlIXa3BjMl4WZthWZuBjMlUmbyV2RwITJhQXbhpHbhNFMyUSbpVmYwITJuVWbt92asxWa3BjMlg2YpxmeyVGS');
   const STORY=['Die Halle läuft. Hans läuft weiter.','Kabine frei. Fast Feierabend!'];
   const NEXT_STORY=['Nächster Halt: Sportplatz und eine belegte Kabine.','Vorher noch Einkauf und Abrechnung im Großmarkt.'];
