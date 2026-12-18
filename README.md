@@ -411,6 +411,10 @@ und entfernt ältere Spiel-Caches. Die bereits geöffnete Runde behält ihre
 laufenden Skripte; nach dem Update neu laden. Zum gezielten Zurücksetzen im
 Browser unter Entwicklertools → Application/Speicher den Service Worker
 abmelden und den Cache `hans-networx-*` löschen, danach online neu laden.
+Leitet der Webserver `index.html` auf `./` um (oder umgekehrt), speichert der
+Worker eine bereinigte Kopie ohne Weiterleitung. Sonst verweigern Browser den
+Start mit »Response served by service worker has redirections«. Das prüft
+`node scripts/test-pwa-redirect.mjs` (optional, benötigt Playwright).
 Optional eingetragene Sprite-PNGs werden beim Abrufen gecacht und müssen für
 Offline-Verfügbarkeit mindestens einmal geladen worden sein.
 
@@ -423,6 +427,66 @@ python3 scripts/generate-icons.py
 
 Das Motiv ist ein erfundener Pixel-Switch mit Kabel aus der zentralen Palette,
 kein echtes Logo; 192/512 sind auch als maskierbare Icons verwendbar.
+
+## Deployment auf den Webserver
+
+Das Spiel besteht nur aus statischen Dateien: kein Build, keine Datenbank, kein
+PHP oder Node auf dem Server. Auf den Server gehören genau diese Einträge:
+
+```text
+index.html  manifest.webmanifest  service-worker.js  css/  js/  assets/
+```
+
+`analyse/`, `tests/`, `scripts/`, `README.md` und `.git/` nicht hochladen.
+
+**Voraussetzungen am Server**
+
+- HTTPS mit gültigem Zertifikat, sonst gibt es weder Installation noch Offline-Betrieb.
+- `service-worker.js` muss direkt mit Status 200 kommen. Leitet der Server diese
+  Datei um, verweigern Browser das Update.
+- Eine Weiterleitung zwischen `index.html` und `./` ist ab `features-v5` unproblematisch.
+- Adresse beibehalten: Spielstand und Salzamt-Code hängen an der Domain. Auch
+  `www.` und die Variante ohne `www.` zählen als verschiedene Adressen.
+
+**Neue Version veröffentlichen**
+
+1. `CACHE_VERSION` in `service-worker.js` erhöhen, sobald sich eine Spieldatei
+   geändert hat. Neue Dateien zusätzlich in die Liste `SHELL` eintragen.
+2. Prüfungen ausführen und Änderungen committen:
+
+   ```sh
+   node scripts/check-levels.js && node scripts/test-mechanics.js && node scripts/test-market.js
+   ```
+
+3. Upload-Paket aus dem letzten Commit erzeugen:
+
+   ```sh
+   git archive --format=zip -o ../hans-networx.zip HEAD index.html manifest.webmanifest service-worker.js css js assets
+   ```
+
+4. Paket entpacken und in den Spielordner am Server hochladen. Zuerst `assets/`,
+   `css/`, `js/`, `manifest.webmanifest` und `index.html`, **`service-worker.js`
+   zuletzt**. So speichert kein Gerät eine halb hochgeladene Version.
+5. Falls vorhanden, den Cache von CDN oder Hoster leeren.
+
+**Kontrolle danach** (Adresse anpassen)
+
+```sh
+curl -sI https://example.org/spiel/service-worker.js | head -n 1
+curl -s https://example.org/spiel/service-worker.js | grep "CACHE_VERSION ="
+```
+
+Erwartet werden Status 200 und die neue Versionsnummer. Danach das Spiel am Handy
+öffnen, kurz warten, schließen und erneut öffnen; anschließend im Flugmodus testen.
+
+**Auf Geräten mit installierter App** kommt das Update beim Öffnen mit
+Internetverbindung im Hintergrund an und ist meist ab dem nächsten Start aktiv.
+Die App dafür nicht löschen: Dabei können Spielstand und Salzamt-Code verloren gehen.
+
+**Zurück zur vorherigen Version:** die alten Dateien hochladen, aber mit einer neuen,
+noch nie verwendeten `CACHE_VERSION`. Für Stände vor `features-v5` den aktuellen
+`service-worker.js` behalten, sonst kehrt der Weiterleitungsfehler zurück. Seine
+`SHELL`-Liste muss zu den hochgeladenen Dateien passen.
 
 ## Auf dem echten Handy testen
 

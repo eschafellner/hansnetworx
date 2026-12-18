@@ -3,7 +3,7 @@
  * Paths are relative, so installation in a subdirectory works too. */
 'use strict';
 const CACHE_PREFIX = 'hans-networx-';
-const CACHE_VERSION = 'features-v4';
+const CACHE_VERSION = 'features-v5';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
@@ -18,11 +18,23 @@ const SHELL = [
   './assets/icons/icon-192.png', './assets/icons/icon-384.png', './assets/icons/icon-512.png'
 ];
 const INDEX_URL = new URL('./index.html', self.location.href).href;
+// Servers may redirect index.html to ./ (or the reverse). Browsers refuse a
+// redirected response for a page load, so only a clean copy may be cached.
+async function fetchShellFile(url) {
+  // Bypass the HTTP cache, so a version always contains the actual new files.
+  const response = await fetch(new Request(url, {cache:'reload'}));
+  if (!response.ok) throw new TypeError('Shell file failed: ' + response.status + ' ' + url);
+  return new Response(await response.blob(), {status:response.status, statusText:response.statusText, headers:response.headers});
+}
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
+    // Fetch everything first: one failed file leaves the old version untouched.
+    const files = await Promise.all(SHELL.map(async path => {
+      const url = new URL(path, self.location.href).href;
+      return [url, await fetchShellFile(url)];
+    }));
     const cache = await caches.open(CACHE_NAME);
-    // Bypass the HTTP cache, so a version always contains the actual new files.
-    await cache.addAll(SHELL.map(url => new Request(new URL(url, self.location.href), {cache:'reload'})));
+    await Promise.all(files.map(([url, response]) => cache.put(url, response)));
     await self.skipWaiting();
   })());
 });
